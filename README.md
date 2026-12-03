@@ -1,6 +1,6 @@
 # JADE 2027 · 7-Day Startup Sprint
 
-A student guide for the 7-day startup MVP sprint. Students follow each day's plan and tick off a checklist. Their progress is saved in their own browser.
+A student guide for the 7-day startup MVP sprint. Students see each day's goal and tick off a checklist. Their progress is saved in their own browser.
 
 ## Publish with GitHub Pages
 
@@ -13,9 +13,9 @@ A student guide for the 7-day startup MVP sprint. Students follow each day's pla
 
 All curriculum text lives at the top of `app.js`:
 
-- `DAYS`: each day's goal, plan, tips and checklist
+- `DAYS`: each day's goal, deliverable, tips and checklist
 - `RHYTHM`: the daily schedule
-- `GUIDE`: rubric, scope rules, AI rules, idea bank and links
+- `GUIDE`: the AI rules shown on the overview
 
 If you change a checklist item's `id`, that item's checkmark is cleared for everyone. To change only the wording, edit `text`.
 

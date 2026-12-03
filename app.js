@@ -1,5 +1,5 @@
 /* JADE 2027 · 7-Day Startup Sprint
- * All curriculum content lives in DAYS and GUIDE below. Edit text there.
+ * All curriculum content lives in DAYS, RHYTHM and GUIDE below. Edit text there.
  * Checklist progress is saved in this browser (localStorage).
  * Changing a checklist item's id resets that item for everyone.
  */
@@ -170,40 +170,11 @@ const RHYTHM = [
 ];
 
 const GUIDE = {
-  rubric: [
-    ["Problem", 4, "A specific user and a real, clearly explained pain"],
-    ["It works", 6, "The core feature runs live, start to finish, without help"],
-    ["Design and usability", 4, "Clean, consistent, easy to use on a phone"],
-    ["Pitch", 3, "Clear story, on time, every teammate speaks"],
-    ["Understanding", 3, "Any teammate can explain how the code works, including AI-written parts"],
-  ],
-  scope: [
-    "One core feature. Everything else goes on the “Later” list.",
-    "No user accounts or logins, payments, real-time chat, or app-store apps.",
-    "Plain HTML, CSS and JavaScript unless your instructor says you're ready for more.",
-    "Feature freeze at the end of Day 5.",
-  ],
   aiRules: [
     "Use AI to brainstorm, explain, draft code and debug.",
     "Explain before you paste: say what code does before it goes into your project.",
     "Ask for one small step at a time, not your whole app.",
     "Every teammate must be able to explain every line. Judges will ask.",
-  ],
-  ideas: [
-    "Homework deadline tracker",
-    "Study-buddy matcher",
-    "Club practice sign-up board",
-    "“What can I cook with my fridge” picker",
-    "Habit or workout streak tracker",
-    "School lost-and-found board",
-    "Allowance budget tracker",
-    "Vocab quiz maker",
-  ],
-  links: [
-    ["MDN: Learn web development", "https://developer.mozilla.org/en-US/docs/Learn_web_development"],
-    ["MDN: HTML elements reference", "https://developer.mozilla.org/en-US/docs/Web/HTML/Element"],
-    ["MDN: localStorage", "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"],
-    ["GitHub Pages quickstart", "https://docs.github.com/en/pages/quickstart"],
   ],
 };
 
@@ -228,7 +199,7 @@ const dayDone = (d) => d.checklist.filter((i) => state.checks[i.id]).length;
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 
 function currentRoute() {
-  const m = location.hash.match(/^#(day-(\d)|overview|guide)$/);
+  const m = location.hash.match(/^#(day-(\d)|overview)$/);
   if (!m) return { kind: "overview" };
   if (m[2]) {
     const n = Number(m[2]);
@@ -246,7 +217,6 @@ function renderTabs(route) {
       active: route.kind === "day" && route.n === d.n,
       done: dayDone(d) === d.checklist.length,
     })),
-    { href: "#guide", label: "Guide", sub: "rules + ideas", active: route.kind === "guide" },
   ];
   $("#tabs").innerHTML = tabs.map((t) =>
     `<a class="tab${t.done ? " done" : ""}" href="${t.href}"${t.active ? ' aria-current="page"' : ""}>${esc(t.label)}<small>${esc(t.sub)}</small></a>`
@@ -318,7 +288,7 @@ function dayView(d) {
   const done = dayDone(d);
   const total = d.checklist.length;
   const prev = d.n > 1 ? `<a class="btn" href="#day-${d.n - 1}">← Day ${d.n - 1}</a>` : `<a class="btn" href="#overview">← Overview</a>`;
-  const next = d.n < DAYS.length ? `<a class="btn primary" href="#day-${d.n + 1}">Day ${d.n + 1} →</a>` : `<a class="btn primary" href="#guide">Guide →</a>`;
+  const next = d.n < DAYS.length ? `<a class="btn primary" href="#day-${d.n + 1}">Day ${d.n + 1} →</a>` : `<a class="btn primary" href="#overview">Back to overview</a>`;
 
   const checklist = `
     <div class="check-head">
@@ -356,36 +326,6 @@ function dayView(d) {
   `;
 }
 
-function guideView() {
-  return `
-    <section class="day-head">
-      <p class="eyebrow">Reference</p>
-      <h2>Rules, rubric and ideas</h2>
-      <p class="lead">Keep this open all week. Build toward the rubric from Day 1.</p>
-    </section>
-
-    <div class="grid">
-      ${win("rubric.txt", `
-        <h3>Demo Day rubric · 20 points</h3>
-        <div class="table-scroll"><table>
-          <thead><tr><th>Category</th><th>Pts</th><th>What judges look for</th></tr></thead>
-          <tbody>${GUIDE.rubric.map(([c, p, w]) => `<tr><td>${esc(c)}</td><td>${p}</td><td>${esc(w)}</td></tr>`).join("")}</tbody>
-        </table></div>`)}
-      <div class="stack">
-        ${win("scope.txt", `<h3>Keep it small</h3>${dots(GUIDE.scope.map(esc))}`)}
-        ${win("ai_rules.txt", `<h3>How we use AI</h3>${dots(GUIDE.aiRules.map(esc))}`, "amber")}
-      </div>
-    </div>
-
-    <div class="grid section">
-      ${win("ideas.txt", `<h3>Stuck on an idea?</h3><ul class="pills">${GUIDE.ideas.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`)}
-      ${win("links.txt", `<h3>Helpful links</h3>${dots(GUIDE.links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`))}`)}
-    </div>
-
-    <div class="pager"><a class="btn" href="#day-${DAYS.length}">← Day ${DAYS.length}</a><a class="btn primary" href="#overview">Back to overview</a></div>
-  `;
-}
-
 function render(focus) {
   const route = currentRoute();
   renderTabs(route);
@@ -394,9 +334,6 @@ function render(focus) {
   if (route.kind === "day") {
     view.innerHTML = dayView(DAYS[route.n - 1]);
     document.title = `Day ${route.n} · JADE 2027 Sprint`;
-  } else if (route.kind === "guide") {
-    view.innerHTML = guideView();
-    document.title = "Guide · JADE 2027 Sprint";
   } else {
     view.innerHTML = overviewView();
     document.title = "JADE 2027 · 7-Day Startup Sprint";
