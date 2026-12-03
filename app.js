@@ -11,37 +11,6 @@ const DAYS = [
     short: "Pick a problem",
     goal: "Join a team, choose a problem you know first-hand, and decide on the ONE feature you'll build.",
     deliverable: "A problem statement, a one-feature MVP statement, and paper sketches of 3–5 screens. No coding today.",
-    blocks: [
-      {
-        time: "Morning", title: "What is an MVP?",
-        items: [
-          "Look at “ugly first versions” of famous products. Version one does one thing.",
-          "MVP = the smallest thing a real person can use to see if your idea solves their problem.",
-          "See the week's plan and the Demo Day rubric, so you know the finish line.",
-        ],
-      },
-      {
-        time: "Workshop", title: "Problem hunt and teams",
-        items: [
-          "Annoyance list: write 10 things that annoy you or your friends.",
-          "Gallery walk: dot-vote on problems you'd work on.",
-          "Pitch-a-problem: 30 seconds on a problem, not a solution.",
-          "Form teams of 3–4 around the problems you want most.",
-          "Write your problem statement: “[Specific person] struggles to [task] because [reason], which means [cost].”",
-        ],
-      },
-      {
-        time: "Afternoon", title: "Research with AI, then cut to one feature",
-        items: [
-          "Ask AI what tools already exist for your problem and what people dislike about them. Check at least one by visiting the real product.",
-          "Ask 3 classmates from other teams: “Do you have this problem? How do you deal with it now?”",
-          "Feature dump: list every feature your app could have.",
-          "Cut to ONE: circle the feature that solves the problem. Everything else goes on a “Later” list.",
-          "Write your MVP statement: “Our app lets [user] [do one thing] so they can [outcome].”",
-          "Sketch the flow from “opens app” to “problem solved” in 5 steps or fewer, then sketch each screen on paper.",
-        ],
-      },
-    ],
     ai: [
       "AI is a research partner, not proof. It can be confidently wrong, so check what it tells you.",
       "Try: “What apps already help [user] with [problem]? What do people complain about in them?”",
@@ -65,35 +34,6 @@ const DAYS = [
     short: "Pages online",
     goal: "Turn your paper sketches into real, linked web pages, put them online, and learn to prompt AI for code.",
     deliverable: "A live landing page plus your app's main screens in HTML/CSS, linked into a click-through flow. Nothing has to work yet.",
-    blocks: [
-      {
-        time: "Morning", title: "How the web works + prompting for code",
-        items: [
-          "What happens when you type a URL: browser → server → HTML file.",
-          "HTML is structure, CSS is style, JavaScript is behavior.",
-          "Weak prompt vs strong prompt: say what the screen shows, which elements, which colors, and “plain HTML and CSS, explain each part.”",
-        ],
-      },
-      {
-        time: "Workshop", title: "Your first page online",
-        items: [
-          "Build an “About our team” page by hand: heading, paragraph, image, link.",
-          "Change 5 things in the CSS and see what each does.",
-          "Create a GitHub account and join your team's repo.",
-          "Publish with GitHub Pages. Your team has a live URL before lunch.",
-        ],
-      },
-      {
-        time: "Afternoon", title: "Screens from sketches",
-        items: [
-          "Each person owns one screen (one file), so you don't overwrite each other.",
-          "Show AI your sketch (photo or description), get the page, then edit it by hand.",
-          "Agree on 2 colors and 1 font as a team, in one shared CSS file.",
-          "Link the pages so a visitor can click through the whole flow. Fake example data is fine.",
-          "Build the landing page: problem, solution, one “Try it” button.",
-        ],
-      },
-    ],
     ai: [
       "If AI adds frameworks, build tools or huge files, re-prompt: “Simpler. Plain HTML and CSS, one file.”",
       "Before pasting code in, say out loud what it does. If you can't, ask AI to explain it.",
@@ -116,34 +56,6 @@ const DAYS = [
     short: "JavaScript",
     goal: "Get your one core feature working end to end, and understand the code AI helped you write.",
     deliverable: "A user can complete the main task: enter something, click, and see a result. It can look rough.",
-    blocks: [
-      {
-        time: "Morning", title: "JavaScript you need to read AI's code",
-        items: [
-          "Variables, arrays and objects (a list of items).",
-          "Functions and if/else.",
-          "The DOM: find an element, read an input, change the page.",
-          "Events: run code when a button is clicked or a form is submitted.",
-        ],
-      },
-      {
-        time: "Workshop", title: "Mini to-do app, two ways",
-        items: [
-          "By hand: type a task, click Add, see it in a list, click to remove it.",
-          "With AI: prompt for the same app and compare. Ask AI to explain anything new.",
-          "Debugging: open the browser console, read a red error, ask AI to explain it before fixing.",
-        ],
-      },
-      {
-        time: "Afternoon", title: "Wire up your core feature",
-        items: [
-          "Write your feature as 3–5 plain-English steps before prompting.",
-          "Prompt AI one step at a time, not “build my whole app.” Paste in only the file you're working on.",
-          "When a step works, commit to GitHub. Then do the next step.",
-          "Replace yesterday's fake data with data the user creates.",
-        ],
-      },
-    ],
     ai: [
       "Ask “Explain this error” before “Fix this.”",
       "If AI fixes one bug and creates another, stop. Go back to your last working commit.",
@@ -166,33 +78,6 @@ const DAYS = [
     short: "Save + upgrade",
     goal: "Make your app remember data after a refresh, then add one upgrade that makes it feel like a real product.",
     deliverable: "Saved data, one finished upgrade, and a working app at your live URL.",
-    blocks: [
-      {
-        time: "Morning", title: "Making data stick",
-        items: [
-          "Why data disappears when you refresh.",
-          "localStorage: save with JSON.stringify, load with JSON.parse.",
-          "Add saving to the to-do app in about 6 lines.",
-        ],
-      },
-      {
-        time: "Workshop", title: "Add saving to your app",
-        items: [
-          "Add localStorage to your feature. Test: add data, refresh, it's still there.",
-          "Add an empty state (“No workouts yet — add your first one”) and a way to delete or reset.",
-          "Push and check it works at the live URL, not just on your laptop.",
-        ],
-      },
-      {
-        time: "Afternoon", title: "Pick one upgrade",
-        items: [
-          "Easy: search or filter the list · a chart or progress bar · share a result (copy link or text).",
-          "Medium: data from a free public API (weather, books, maps).",
-          "Hard: a hosted database (Firebase or Supabase) so users share data.",
-          "Or: one item from your “Later” list.",
-        ],
-      },
-    ],
     ai: [
       "Behind schedule? Skip the upgrade and finish your core feature. That counts as a win.",
       "Never put API keys in code on GitHub — anyone can copy them. Ask your instructor first.",
@@ -213,33 +98,6 @@ const DAYS = [
     short: "Design + test",
     goal: "Make your app look finished, work on a phone, and survive testing by classmates from other teams.",
     deliverable: "A cleaned-up design, notes from 3+ peer tests, broken things fixed, and a feature freeze.",
-    blocks: [
-      {
-        time: "Morning", title: "Design that looks finished",
-        items: [
-          "Five rules: consistent spacing · at most 2 fonts · one accent color · big tap targets · clear button labels.",
-          "Watch a before/after makeover of a real screen.",
-          "Ask AI: “Make this page follow these 5 rules,” then check the result yourself.",
-        ],
-      },
-      {
-        time: "Workshop", title: "Design pass",
-        items: [
-          "Apply the 5 rules to every screen. Make the landing page match the app.",
-          "Open your live URL on a phone. Fix anything cut off or too small to tap.",
-          "Give your app a name and a simple logo (text plus an icon is enough).",
-        ],
-      },
-      {
-        time: "Afternoon", title: "Peer testing rounds",
-        items: [
-          "Swap with another team. Give your tester one task and ask them to think out loud.",
-          "Watch silently and take notes. Don't explain or help — their confusion is your data.",
-          "Sort what you saw into: broken, confusing, nice-to-have.",
-          "Fix everything broken, then the biggest confusing thing.",
-        ],
-      },
-    ],
     ai: [
       "Paste in your tester notes and ask AI: “Which of these should we fix first, and why?” Then decide as a team.",
       "Feature freeze tonight. From now on: fixes only.",
@@ -263,36 +121,6 @@ const DAYS = [
     short: "Ship + pitch",
     goal: "Lock in a final live version and prepare a 3-minute pitch with a live demo.",
     deliverable: "A final live URL, a 5-slide pitch deck, a demo script, and at least one full rehearsal.",
-    blocks: [
-      {
-        time: "Morning", title: "How to pitch a startup",
-        items: [
-          "Slide 1 · Problem: a story about one person who has it.",
-          "Slide 2 · Solution: one sentence on what your app does.",
-          "Slide 3 · Live demo: the main task, start to finish, under 60 seconds.",
-          "Slide 4 · What we learned: one thing from testing that changed the app.",
-          "Slide 5 · What's next: 2–3 items from your “Later” list.",
-        ],
-      },
-      {
-        time: "Workshop", title: "Final fixes and ship",
-        items: [
-          "Bug bash: everyone tries to break the app for 15 minutes. Fix what you find.",
-          "Load demo data so the app looks lived-in, not empty.",
-          "Final push. Test the live URL on a phone and on the demo computer.",
-          "Write a short README: what it does, who it's for, how you built it, who built it.",
-        ],
-      },
-      {
-        time: "Afternoon", title: "Pitch prep",
-        items: [
-          "Build 5 slides: one idea each, big text, a screenshot of the app.",
-          "Write the demo script: exactly what to click and say.",
-          "Give every teammate a speaking part.",
-          "Rehearse twice with a timer, then once in front of another team.",
-        ],
-      },
-    ],
     ai: [
       "Ask AI: “Ask me 5 tough questions a judge would ask about this app.” Practice answering out loud.",
       "No new features today, even small ones. Last-minute changes are the #1 cause of broken demos.",
@@ -316,31 +144,6 @@ const DAYS = [
     short: "Pitch!",
     goal: "Pitch and demo your live product to an audience. Leave with a link you can show anyone.",
     deliverable: "A 3-minute pitch plus 2 minutes of judge Q&A.",
-    blocks: [
-      {
-        time: "Morning", title: "Rehearse and tech check",
-        items: [
-          "Run your pitch once on the real projector and computer.",
-          "Make sure your live URL opens and your backup video is ready.",
-          "Lunch and setup while guests arrive.",
-        ],
-      },
-      {
-        time: "Midday", title: "Demos",
-        items: [
-          "About 5 minutes per team: 3-minute pitch + 2 minutes of questions.",
-          "While judges decide, guests try your app on their phones via your QR code.",
-          "Awards: Best Overall, Best Problem, Best Demo, Best Design, Most Improved, Audience Choice.",
-        ],
-      },
-      {
-        time: "Afternoon", title: "Reflection",
-        items: [
-          "Write: one thing I built, one thing I learned, one thing I'd do next.",
-          "As a team, decide: keep building, open-source it, or retire it with a proud README.",
-        ],
-      },
-    ],
     ai: [
       "Today is about you, not the tools. Any teammate should be able to explain how the app works.",
       "You shipped a working product in 7 days. Celebrate it.",
@@ -517,30 +320,13 @@ function dayView(d) {
       <p class="lead">${esc(d.goal)}</p>
     </section>
 
+    <div class="card deliverable">
+      <div class="icon" aria-hidden="true">✓</div>
+      <p><strong>By the end of today:</strong> ${esc(d.deliverable)}</p>
+    </div>
+
     <div class="grid grid-main">
-      <div>
-        <div class="card deliverable">
-          <div class="icon" aria-hidden="true">✓</div>
-          <p><strong>By the end of today:</strong> ${esc(d.deliverable)}</p>
-        </div>
-
-        <section class="card">
-          <h3>Today's plan</h3>
-          ${d.blocks.map((b) => `
-            <div class="block">
-              <span class="block-time">${esc(b.time)}</span>
-              <h4>${esc(b.title)}</h4>
-              <ol>${b.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ol>
-            </div>`).join("")}
-        </section>
-
-        <aside class="callout">
-          <h4>AI + team tips</h4>
-          <ul>${d.ai.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-        </aside>
-      </div>
-
-      <section class="card checklist-card" aria-labelledby="cl-${d.n}">
+      <section class="card" aria-labelledby="cl-${d.n}">
         <div class="check-head">
           <h3 id="cl-${d.n}">Checklist</h3>
           <span class="check-count" id="day-count">${done} / ${total}</span>
@@ -555,6 +341,11 @@ function dayView(d) {
         </ul>
         <div class="all-done${done === total ? " show" : ""}" id="all-done">Day ${d.n} complete. Nice work!</div>
       </section>
+
+      <aside class="callout tips">
+        <h4>AI + team tips</h4>
+        <ul>${d.ai.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      </aside>
     </div>
 
     <div class="day-nav">${prev}${next}</div>

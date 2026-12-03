@@ -145,27 +145,15 @@ h4 { margin: 0 0 .4rem; font-size: .95rem; }
 .deliverable p { margin: 0; }
 .deliverable strong { color: var(--jade-900); }
 
-/* Plan blocks */
-.block { padding: .2rem 0 1rem; border-bottom: 1px dashed var(--line); margin-bottom: 1rem; }
-.block:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
-.block-time {
-  display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .06em;
-  text-transform: uppercase; color: var(--jade-700); background: var(--jade-100);
-  padding: .1rem .5rem; border-radius: 6px; margin-bottom: .35rem;
-}
-.block ol, .block ul { margin: .2rem 0 0; padding-left: 1.25rem; }
-.block li { margin: .2rem 0; }
-
 .callout {
   background: var(--amber-100); border: 1px solid #f3dca5; border-radius: var(--radius);
-  padding: 1rem 1.2rem; margin-top: 1.25rem;
+  padding: 1rem 1.2rem;
 }
+.callout li + li { margin-top: .4rem; }
 .callout h4 { color: #7a5200; }
 .callout ul { margin: 0; padding-left: 1.2rem; }
 
 /* Checklist */
-.checklist-card { position: sticky; top: 13rem; }
-@media (max-width: 820px) { .checklist-card { position: static; } }
 .check-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
 .check-count { font-size: .85rem; color: var(--muted); font-weight: 600; }
 .mini-bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin: .4rem 0 1rem; }
