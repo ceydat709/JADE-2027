@@ -237,19 +237,19 @@ function currentRoute() {
   return { kind: m[1] };
 }
 
-/* ---------- Render: tabs + progress ---------- */
+/* ---------- Render: nav + progress ---------- */
 function renderTabs(route) {
   const tabs = [
-    { href: "#overview", label: "Overview", sub: "The week", active: route.kind === "overview" },
+    { href: "#overview", label: "Overview", active: route.kind === "overview" },
     ...DAYS.map((d) => ({
-      href: `#day-${d.n}`, label: `Day ${d.n}`, sub: d.short,
+      href: `#day-${d.n}`, label: `Day ${d.n}`,
       active: route.kind === "day" && route.n === d.n,
       done: dayDone(d) === d.checklist.length,
     })),
-    { href: "#guide", label: "Guide", sub: "Rules + ideas", active: route.kind === "guide" },
+    { href: "#guide", label: "Guide", active: route.kind === "guide" },
   ];
   $("#tabs").innerHTML = tabs.map((t) =>
-    `<a class="tab${t.done ? " done" : ""}" href="${t.href}"${t.active ? ' aria-current="page"' : ""}>${esc(t.label)}<small>${esc(t.sub)}</small></a>`
+    `<a class="tab${t.done ? " done" : ""}" href="${t.href}"${t.active ? ' aria-current="page"' : ""}>${esc(t.label)}</a>`
   ).join("");
   const active = $(".tab[aria-current]");
   if (active) active.scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -258,20 +258,24 @@ function renderTabs(route) {
 function renderProgress() {
   const done = allItems.filter((i) => state.checks[i.id]).length;
   const p = pct(done, allItems.length);
-  $("#overall-count").textContent = `${done} / ${allItems.length}`;
+  $("#overall-count").textContent = `${done}/${allItems.length}`;
   $("#overall-bar").style.width = p + "%";
-  $(".bar").setAttribute("aria-valuenow", p);
+  $("#overall-bar-wrap").setAttribute("aria-valuenow", p);
 }
+
+const dots = (items) => `<ul class="dots">${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
 
 /* ---------- Render: views ---------- */
 function overviewView() {
-  const weekCards = DAYS.map((d) => {
-    const p = pct(dayDone(d), d.checklist.length);
-    return `<a class="week-card" href="#day-${d.n}">
-      <div class="num">${d.n}</div>
-      <h3>${esc(d.title)}</h3>
-      <p>${esc(d.goal)}</p>
-      <div class="mini-bar" aria-hidden="true"><span style="width:${p}%"></span></div>
+  const tiles = DAYS.map((d) => {
+    const done = dayDone(d);
+    const complete = done === d.checklist.length;
+    return `<a class="tile${complete ? " done" : ""}" href="#day-${d.n}">
+      <span class="tile-num">${d.n}</span>
+      <span>
+        <span class="tile-title">${esc(d.title)}</span>
+        <span class="line-bar" aria-hidden="true"><span style="width:${pct(done, d.checklist.length)}%"></span></span>
+      </span>
     </a>`;
   }).join("");
 
@@ -279,31 +283,35 @@ function overviewView() {
     <section class="day-head">
       <p class="eyebrow">This year's challenge</p>
       <h2>Build a startup MVP in 7 days</h2>
-      <p class="lead">Instead of a personal website, your team will build a working product for a startup idea of your own. You'll pick a real problem, build one feature that solves it, put it online, and pitch it on Demo Day.</p>
+      <p class="lead">Instead of a personal website, your team will build a working product for a startup idea of your own. Pick a real problem, build one feature that solves it, put it online, and pitch it on Demo Day.</p>
+      <div class="team">
+        <label for="team-name">Team name</label>
+        <input id="team-name" type="text" placeholder="Add your team name" maxlength="40" autocomplete="off" value="${esc(state.team || "")}">
+      </div>
     </section>
 
-    <div class="card deliverable">
-      <div class="icon" aria-hidden="true">★</div>
-      <p><strong>By Day 7 your team ships:</strong> a live web app with one working feature, a landing page that explains it, a public link, and a 3-minute pitch.</p>
-    </div>
+    <p class="due"><strong>By Day 7 your team ships</strong> a live web app with one working feature, a landing page that explains it, a public link, and a 3-minute pitch.</p>
 
-    <div class="week">${weekCards}</div>
+    <section class="section">
+      <h3>The week</h3>
+      <div class="week">${tiles}</div>
+    </section>
 
-    <div class="grid grid-main">
-      <section class="card">
+    <div class="grid section">
+      <section>
         <h3>Every day looks like this</h3>
         <div class="table-scroll"><table>
           <thead><tr><th>Time</th><th>Block</th><th>What happens</th></tr></thead>
           <tbody>${RHYTHM.map(([t, b, w]) => `<tr><td>${t}</td><td>${esc(b)}</td><td>${esc(w)}</td></tr>`).join("")}</tbody>
         </table></div>
       </section>
-      <section class="card">
+      <section class="box">
         <h3>How we use AI</h3>
-        <ul class="rules">${GUIDE.aiRules.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+        ${dots(GUIDE.aiRules.map(esc))}
       </section>
     </div>
 
-    <div class="day-nav"><span></span><a class="btn primary" href="#day-1">Start Day 1 →</a></div>
+    <div class="pager"><span></span><a class="btn primary" href="#day-1">Start Day 1 →</a></div>
   `;
 }
 
@@ -320,18 +328,15 @@ function dayView(d) {
       <p class="lead">${esc(d.goal)}</p>
     </section>
 
-    <div class="card deliverable">
-      <div class="icon" aria-hidden="true">✓</div>
-      <p><strong>By the end of today:</strong> ${esc(d.deliverable)}</p>
-    </div>
+    <p class="due"><strong>By the end of today:</strong> ${esc(d.deliverable)}</p>
 
-    <div class="grid grid-main">
-      <section class="card" aria-labelledby="cl-${d.n}">
+    <div class="grid">
+      <section aria-labelledby="cl-${d.n}">
         <div class="check-head">
           <h3 id="cl-${d.n}">Checklist</h3>
-          <span class="check-count" id="day-count">${done} / ${total}</span>
+          <span class="check-count" id="day-count">${done}/${total}</span>
         </div>
-        <div class="mini-bar" aria-hidden="true"><span id="day-bar" style="width:${pct(done, total)}%"></span></div>
+        <div class="line-bar" aria-hidden="true"><span id="day-bar" style="width:${pct(done, total)}%"></span></div>
         <ul class="checklist">
           ${d.checklist.map((i) => `
             <li><label class="check">
@@ -339,16 +344,16 @@ function dayView(d) {
               <span>${esc(i.text)}</span>
             </label></li>`).join("")}
         </ul>
-        <div class="all-done${done === total ? " show" : ""}" id="all-done">Day ${d.n} complete. Nice work!</div>
+        <p class="all-done${done === total ? " show" : ""}" id="all-done">Day ${d.n} complete. Nice work!</p>
       </section>
 
-      <aside class="callout tips">
-        <h4>AI + team tips</h4>
-        <ul>${d.ai.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      <aside class="box">
+        <h3>Tips</h3>
+        ${dots(d.ai.map(esc))}
       </aside>
     </div>
 
-    <div class="day-nav">${prev}${next}</div>
+    <div class="pager">${prev}${next}</div>
   `;
 }
 
@@ -360,37 +365,36 @@ function guideView() {
       <p class="lead">Keep this open all week. Build toward the rubric from Day 1.</p>
     </section>
 
-    <div class="grid grid-main">
-      <section class="card">
-        <h3>Demo Day rubric (20 points)</h3>
-        <div class="table-scroll"><table>
-          <thead><tr><th>Category</th><th>Pts</th><th>What judges look for</th></tr></thead>
-          <tbody>${GUIDE.rubric.map(([c, p, w]) => `<tr><td>${esc(c)}</td><td>${p}</td><td>${esc(w)}</td></tr>`).join("")}</tbody>
-        </table></div>
+    <section>
+      <h3>Demo Day rubric · 20 points</h3>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Category</th><th>Points</th><th>What judges look for</th></tr></thead>
+        <tbody>${GUIDE.rubric.map(([c, p, w]) => `<tr><td>${esc(c)}</td><td>${p}</td><td>${esc(w)}</td></tr>`).join("")}</tbody>
+      </table></div>
+    </section>
+
+    <div class="grid section">
+      <section class="box">
+        <h3>Keep it small</h3>
+        ${dots(GUIDE.scope.map(esc))}
       </section>
-      <div>
-        <section class="card">
-          <h3>Keep it small</h3>
-          <ul class="rules">${GUIDE.scope.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
-        </section>
-        <section class="card">
-          <h3>How we use AI</h3>
-          <ul class="rules">${GUIDE.aiRules.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
-        </section>
-      </div>
+      <section class="box">
+        <h3>How we use AI</h3>
+        ${dots(GUIDE.aiRules.map(esc))}
+      </section>
     </div>
 
-    <section class="card">
+    <section class="section">
       <h3>Stuck on an idea?</h3>
-      <ul class="pill-list">${GUIDE.ideas.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+      <ul class="pills">${GUIDE.ideas.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
     </section>
 
-    <section class="card">
+    <section class="section">
       <h3>Helpful links</h3>
-      <ul class="rules">${GUIDE.links.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>
+      ${dots(GUIDE.links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`))}
     </section>
 
-    <div class="day-nav"><a class="btn" href="#day-${DAYS.length}">← Day ${DAYS.length}</a><a class="btn primary" href="#overview">Back to overview</a></div>
+    <div class="pager"><a class="btn" href="#day-${DAYS.length}">← Day ${DAYS.length}</a><a class="btn primary" href="#overview">Back to overview</a></div>
   `;
 }
 
@@ -427,7 +431,7 @@ document.addEventListener("change", (e) => {
   if (route.kind === "day") {
     const d = DAYS[route.n - 1];
     const done = dayDone(d);
-    $("#day-count").textContent = `${done} / ${d.checklist.length}`;
+    $("#day-count").textContent = `${done}/${d.checklist.length}`;
     $("#day-bar").style.width = pct(done, d.checklist.length) + "%";
     $("#all-done").classList.toggle("show", done === d.checklist.length);
     renderTabs(route);
@@ -435,9 +439,11 @@ document.addEventListener("change", (e) => {
   renderProgress();
 });
 
-const teamInput = $("#team-name");
-teamInput.value = state.team || "";
-teamInput.addEventListener("input", () => { state.team = teamInput.value; save(); });
+document.addEventListener("input", (e) => {
+  if (e.target.id !== "team-name") return;
+  state.team = e.target.value;
+  save();
+});
 
 const resetBtn = $("#reset");
 let resetTimer;
@@ -447,7 +453,7 @@ resetBtn.addEventListener("click", () => {
     resetBtn.textContent = "Click again to erase all checkmarks";
     resetTimer = setTimeout(() => {
       resetBtn.classList.remove("confirm");
-      resetBtn.textContent = "Reset all progress";
+      resetBtn.textContent = "Reset progress";
     }, 4000);
     return;
   }
@@ -455,7 +461,7 @@ resetBtn.addEventListener("click", () => {
   state.checks = {};
   save();
   resetBtn.classList.remove("confirm");
-  resetBtn.textContent = "Reset all progress";
+  resetBtn.textContent = "Reset progress";
   render(false);
 });
 
