@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JADE 2027 · 7-Day Startup Sprint</title>
+  <meta name="description" content="Follow the 7-day startup MVP sprint day by day and check off your progress.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <div>
+          <p class="brand-kicker">JADE 2027</p>
+          <h1 class="brand-title">7-Day Startup Sprint</h1>
+        </div>
+      </div>
+      <div class="team">
+        <label for="team-name">Team name</label>
+        <input id="team-name" type="text" placeholder="e.g. Byte Club" maxlength="40" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="wrap progress-row">
+      <div class="progress-label">
+        <span>Your progress</span>
+        <strong id="overall-count">0 / 0</strong>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="overall-bar"></span>
+      </div>
+    </div>
+
+    <nav class="wrap tabs" aria-label="Sections" id="tabs"></nav>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <noscript><p class="card">Turn on JavaScript to see the curriculum and checklists.</p></noscript>
+    <div id="view"></div>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Your checkmarks are saved in this browser only. Use the same device and browser all week.</p>
+    <button type="button" id="reset" class="link-btn">Reset all progress</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
