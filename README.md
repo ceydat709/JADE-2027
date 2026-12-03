@@ -11,11 +11,13 @@ A student guide for the 7-day startup MVP sprint. Students see each day's goal a
 
 ## Edit the content
 
-All curriculum text lives at the top of `app.js`:
+All content lives at the top of `app.js`:
 
-- `DAYS`: each day's goal, deliverable, tips and checklist
-- `RHYTHM`: the daily schedule
-- `GUIDE`: the AI rules shown on the overview
+- `DAYS`: each day's title, goal, "done when" line, tips and checklist
+- `A_DAY`: the daily schedule
+- `AI_RULES`: the AI rules on the overview
+
+After editing `styles.css` or `app.js`, bump the `?v=` number in `index.html` so browsers load the new files.
 
 If you change a checklist item's `id`, that item's checkmark is cleared for everyone. To change only the wording, edit `text`.
 

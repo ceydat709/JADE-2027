@@ -4,53 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JADE 2027 · 7-Day Startup Sprint</title>
-  <meta name="description" content="Follow the 7-day startup MVP sprint day by day and check off your progress.">
+  <meta name="description" content="Build a startup in 7 days. Follow each day and check off your progress.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="top">
-    <div class="wrap top-inner">
-      <a class="brand" href="#overview">
-        <span class="brand-mark" aria-hidden="true">J</span>
-        <span>
-          <span class="brand-kicker">JADE 2027 · CS program</span>
-          <span class="brand-title">7-Day Startup Sprint</span>
-        </span>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#overview">
+        <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        JADE 2027
       </a>
-      <div class="team">
-        <label for="team-name">Team name</label>
-        <input id="team-name" type="text" placeholder="e.g. Byte Club" maxlength="40" autocomplete="off">
+      <nav id="nav-links" class="nav-links" aria-label="Days"></nav>
+      <div class="overall" id="overall" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="overall-bar"><span id="overall-bar"></span></span>
+        <span class="mono" id="overall-count">0/0</span>
       </div>
     </div>
-
-    <div class="wrap progress-row">
-      <div class="progress-label">
-        <span>Your progress</span>
-        <strong id="overall-count">0 / 0</strong>
-      </div>
-      <div class="bar" id="overall-bar-wrap" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <span id="overall-bar"></span>
-      </div>
-    </div>
-
-    <nav class="wrap tabs" aria-label="Sections" id="tabs"></nav>
   </header>
 
   <main id="main" class="wrap" tabindex="-1">
-    <noscript><p>Turn on JavaScript to see the curriculum and checklists.</p></noscript>
+    <noscript><p>Turn on JavaScript to see the sprint.</p></noscript>
     <div id="view"></div>
   </main>
 
   <footer class="wrap foot">
-    <p>Checkmarks are saved in this browser only. Use the same device and browser all week.</p>
+    <p>Progress saves in this browser.</p>
     <button type="button" id="reset" class="link-btn">Reset progress</button>
   </footer>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

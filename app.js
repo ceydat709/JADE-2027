@@ -1,20 +1,16 @@
 /* JADE 2027 · 7-Day Startup Sprint
- * All curriculum content lives in DAYS, RHYTHM and GUIDE below. Edit text there.
+ * All content lives in DAYS, A_DAY and AI_RULES below. Edit text there.
  * Checklist progress is saved in this browser (localStorage).
- * Changing a checklist item's id resets that item for everyone.
+ * Changing a checklist item's id clears that item for anyone who ticked it.
  */
 
 const DAYS = [
   {
     n: 1,
-    title: "Problem, team and MVP scope",
-    short: "Pick a problem",
-    goal: "Join a team, choose a problem you know first-hand, and decide on the ONE feature you'll build.",
-    deliverable: "A problem statement, a one-feature MVP statement, and paper sketches of 3–5 screens. No coding today.",
-    ai: [
-      "AI is a research partner, not proof. It can be confidently wrong, so check what it tells you.",
-      "Try: “What apps already help [user] with [problem]? What do people complain about in them?”",
-    ],
+    title: "Pick a problem",
+    goal: "Find a real problem. Choose one feature.",
+    done: "Problem statement, MVP statement, paper sketches.",
+    tips: ["AI can be wrong. Check what it says.", "Smaller idea, better demo."],
     checklist: [
       { id: "d1-team", text: "Joined a team of 3–4" },
       { id: "d1-problem", text: "Wrote our problem statement" },
@@ -30,14 +26,10 @@ const DAYS = [
   },
   {
     n: 2,
-    title: "Build the skeleton with AI",
-    short: "Pages online",
-    goal: "Turn your paper sketches into real, linked web pages, put them online, and learn to prompt AI for code.",
-    deliverable: "A live landing page plus your app's main screens in HTML/CSS, linked into a click-through flow. Nothing has to work yet.",
-    ai: [
-      "If AI adds frameworks, build tools or huge files, re-prompt: “Simpler. Plain HTML and CSS, one file.”",
-      "Before pasting code in, say out loud what it does. If you can't, ask AI to explain it.",
-    ],
+    title: "Build the skeleton",
+    goal: "Turn sketches into real pages, live online.",
+    done: "Linked screens and a landing page on GitHub Pages.",
+    tips: ["Ask AI for plain HTML and CSS.", "Explain code before you paste it."],
     checklist: [
       { id: "d2-hand", text: "Built a page by hand (heading, paragraph, image, link)" },
       { id: "d2-css", text: "Changed 5 CSS properties and saw what they do" },
@@ -52,15 +44,10 @@ const DAYS = [
   },
   {
     n: 3,
-    title: "Make the core feature work",
-    short: "JavaScript",
-    goal: "Get your one core feature working end to end, and understand the code AI helped you write.",
-    deliverable: "A user can complete the main task: enter something, click, and see a result. It can look rough.",
-    ai: [
-      "Ask “Explain this error” before “Fix this.”",
-      "If AI fixes one bug and creates another, stop. Go back to your last working commit.",
-      "Stuck for 15 minutes? Ask a human.",
-    ],
+    title: "Make it work",
+    goal: "Get your one feature working.",
+    done: "A user can finish the main task.",
+    tips: ["Ask AI to explain the error first.", "Commit after every working step."],
     checklist: [
       { id: "d3-todo-hand", text: "Built the to-do app by hand" },
       { id: "d3-todo-ai", text: "Built it with AI and compared the two" },
@@ -74,14 +61,10 @@ const DAYS = [
   },
   {
     n: 4,
-    title: "Save data and add one upgrade",
-    short: "Save + upgrade",
-    goal: "Make your app remember data after a refresh, then add one upgrade that makes it feel like a real product.",
-    deliverable: "Saved data, one finished upgrade, and a working app at your live URL.",
-    ai: [
-      "Behind schedule? Skip the upgrade and finish your core feature. That counts as a win.",
-      "Never put API keys in code on GitHub — anyone can copy them. Ask your instructor first.",
-    ],
+    title: "Save + upgrade",
+    goal: "Make data stick. Add one upgrade.",
+    done: "Data survives a refresh. One upgrade shipped.",
+    tips: ["Behind? Skip the upgrade.", "Never put API keys on GitHub."],
     checklist: [
       { id: "d4-ls-todo", text: "Added saving to the to-do app" },
       { id: "d4-ls-app", text: "Our app keeps data after a refresh" },
@@ -94,14 +77,10 @@ const DAYS = [
   },
   {
     n: 5,
-    title: "Polish and peer testing",
-    short: "Design + test",
-    goal: "Make your app look finished, work on a phone, and survive testing by classmates from other teams.",
-    deliverable: "A cleaned-up design, notes from 3+ peer tests, broken things fixed, and a feature freeze.",
-    ai: [
-      "Paste in your tester notes and ask AI: “Which of these should we fix first, and why?” Then decide as a team.",
-      "Feature freeze tonight. From now on: fixes only.",
-    ],
+    title: "Polish + test",
+    goal: "Make it look finished. Let classmates test it.",
+    done: "Clean design, 3+ tests, broken things fixed.",
+    tips: ["Watch testers. Don't help.", "Feature freeze tonight."],
     checklist: [
       { id: "d5-rules", text: "Applied the 5 design rules to every screen" },
       { id: "d5-landing", text: "Landing page matches the app" },
@@ -117,14 +96,10 @@ const DAYS = [
   },
   {
     n: 6,
-    title: "Ship it and build the pitch",
-    short: "Ship + pitch",
-    goal: "Lock in a final live version and prepare a 3-minute pitch with a live demo.",
-    deliverable: "A final live URL, a 5-slide pitch deck, a demo script, and at least one full rehearsal.",
-    ai: [
-      "Ask AI: “Ask me 5 tough questions a judge would ask about this app.” Practice answering out loud.",
-      "No new features today, even small ones. Last-minute changes are the #1 cause of broken demos.",
-    ],
+    title: "Ship + pitch",
+    goal: "Lock the final version. Prep the pitch.",
+    done: "Final live link, 5 slides, a rehearsed demo.",
+    tips: ["Ask AI for tough judge questions.", "No new features today."],
     checklist: [
       { id: "d6-bugbash", text: "Bug bash done and fixes pushed" },
       { id: "d6-demo-data", text: "Demo data loaded" },
@@ -141,13 +116,9 @@ const DAYS = [
   {
     n: 7,
     title: "Demo Day",
-    short: "Pitch!",
-    goal: "Pitch and demo your live product to an audience. Leave with a link you can show anyone.",
-    deliverable: "A 3-minute pitch plus 2 minutes of judge Q&A.",
-    ai: [
-      "Today is about you, not the tools. Any teammate should be able to explain how the app works.",
-      "You shipped a working product in 7 days. Celebrate it.",
-    ],
+    goal: "Pitch it live.",
+    done: "A 3-minute pitch and Q&A.",
+    tips: ["Anyone on the team can explain the code.", "You shipped. Celebrate."],
     checklist: [
       { id: "d7-rehearsal", text: "Final rehearsal on the real projector" },
       { id: "d7-url", text: "Live URL opens on the demo computer" },
@@ -159,24 +130,21 @@ const DAYS = [
   },
 ];
 
-const RHYTHM = [
-  ["9:30", "Team standup", "Yesterday, today, blockers — one sentence each"],
-  ["9:45", "Mini-lesson", "One new idea, taught by live coding"],
-  ["10:30", "Workshop", "Everyone builds the same small thing together"],
-  ["12:00", "Lunch", ""],
-  ["12:45", "Team build", "Use the lesson on your own product"],
-  ["2:45", "Share-out", "Each team shows one thing that works today"],
-  ["3:15", "Exit ticket", "What I learned, what I'm stuck on"],
+const A_DAY = [
+  ["9:30", "Standup"],
+  ["9:45", "Lesson"],
+  ["10:30", "Workshop"],
+  ["12:00", "Lunch"],
+  ["12:45", "Build"],
+  ["2:45", "Share-out"],
+  ["3:15", "Exit ticket"],
 ];
 
-const GUIDE = {
-  aiRules: [
-    "Use AI to brainstorm, explain, draft code and debug.",
-    "Explain before you paste: say what code does before it goes into your project.",
-    "Ask for one small step at a time, not your whole app.",
-    "Every teammate must be able to explain every line. Judges will ask.",
-  ],
-};
+const AI_RULES = [
+  "Ask AI to explain, not just fix.",
+  "One small step at a time.",
+  "Explain every line you ship.",
+];
 
 /* ---------- Storage (safe if blocked) ---------- */
 const KEY = "jade2027-sprint-v1";
@@ -194,146 +162,146 @@ const save = () => store.write(state);
 /* ---------- Helpers ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad = (n) => String(n).padStart(2, "0");
 const allItems = DAYS.flatMap((d) => d.checklist);
 const dayDone = (d) => d.checklist.filter((i) => state.checks[i.id]).length;
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 
 function currentRoute() {
-  const m = location.hash.match(/^#(day-(\d)|overview)$/);
-  if (!m) return { kind: "overview" };
-  if (m[2]) {
-    const n = Number(m[2]);
-    if (n >= 1 && n <= DAYS.length) return { kind: "day", n };
-  }
-  return { kind: m[1] };
+  const m = location.hash.match(/^#day-(\d)$/);
+  const n = m ? Number(m[1]) : 0;
+  return n >= 1 && n <= DAYS.length ? { kind: "day", n } : { kind: "overview" };
 }
 
-/* ---------- Render: tabs + progress ---------- */
-function renderTabs(route) {
-  const tabs = [
-    { href: "#overview", label: "Overview", sub: "the week", active: route.kind === "overview" },
-    ...DAYS.map((d) => ({
-      href: `#day-${d.n}`, label: `Day ${d.n}`, sub: d.short.toLowerCase(),
-      active: route.kind === "day" && route.n === d.n,
-      done: dayDone(d) === d.checklist.length,
-    })),
-  ];
-  $("#tabs").innerHTML = tabs.map((t) =>
-    `<a class="tab${t.done ? " done" : ""}" href="${t.href}"${t.active ? ' aria-current="page"' : ""}>${esc(t.label)}<small>${esc(t.sub)}</small></a>`
-  ).join("");
-  const active = $(".tab[aria-current]");
-  if (active) active.scrollIntoView({ block: "nearest", inline: "nearest" });
+/* ---------- Nav + progress ---------- */
+function renderNav(route) {
+  const days = DAYS.map((d) => {
+    const cls = ["step"];
+    if (dayDone(d) === d.checklist.length) cls.push("done");
+    const current = route.kind === "day" && route.n === d.n;
+    return `<a class="${cls.join(" ")}" href="#day-${d.n}" aria-label="Day ${d.n}: ${esc(d.title)}"${current ? ' aria-current="page"' : ""}>${d.n}</a>`;
+  }).join("");
+  $("#nav-links").innerHTML =
+    `<a class="nav-link" href="#overview"${route.kind === "overview" ? ' aria-current="page"' : ""}>Overview</a>` +
+    `<span class="steps">${days}</span>`;
 }
 
 function renderProgress() {
   const done = allItems.filter((i) => state.checks[i.id]).length;
   const p = pct(done, allItems.length);
-  $("#overall-count").textContent = `${done} / ${allItems.length}`;
+  $("#overall-count").textContent = `${done}/${allItems.length}`;
   $("#overall-bar").style.width = p + "%";
-  $("#overall-bar-wrap").setAttribute("aria-valuenow", p);
+  $("#overall").setAttribute("aria-valuenow", p);
 }
 
-/* A card drawn as a little retro window */
-const win = (title, body, cls = "", tag = "section", attrs = "") => `
-  <${tag} class="win ${cls}" ${attrs}>
-    <div class="win-bar" aria-hidden="true"><span>${esc(title)}</span><span class="win-btns"><i></i><i></i><i></i></span></div>
-    <div class="win-body">${body}</div>
-  </${tag}>`;
-const dots = (items) => `<ul class="dots">${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
-
-/* ---------- Render: views ---------- */
+/* ---------- Views ---------- */
 function overviewView() {
-  const tiles = DAYS.map((d) => {
-    const p = pct(dayDone(d), d.checklist.length);
-    return `<a class="tile win" href="#day-${d.n}">
-      <div class="win-bar" aria-hidden="true"><span>day_${d.n}.exe</span><span class="win-btns"><i></i><i></i><i></i></span></div>
-      <div class="win-body">
-        <div class="tile-num">${String(d.n).padStart(2, "0")}</div>
-        <h3>${esc(d.title)}</h3>
-        <p>${esc(d.goal)}</p>
-        <span class="mini-bar" aria-hidden="true"><span style="width:${p}%"></span></span>
-      </div>
+  const blocks = DAYS.map((d) =>
+    `<a class="block b${d.n}${dayDone(d) === d.checklist.length ? " done" : ""}" href="#day-${d.n}" aria-label="Day ${d.n}">${pad(d.n)}</a>`
+  ).join("");
+
+  const rows = DAYS.map((d) => {
+    const done = dayDone(d);
+    const total = d.checklist.length;
+    return `<a class="row" href="#day-${d.n}">
+      <span class="mono row-num">${pad(d.n)}</span>
+      <span class="row-title">${esc(d.title)}</span>
+      <span class="row-bar" aria-hidden="true"><span style="width:${pct(done, total)}%"></span></span>
+      <span class="mono row-count">${done}/${total}</span>
+      <span class="row-arrow" aria-hidden="true">→</span>
     </a>`;
   }).join("");
 
   return `
-    <section class="day-head">
-      <p class="eyebrow">This year's challenge</p>
-      <h2>Build a startup MVP in 7 days</h2>
-      <p class="lead">Instead of a personal website, your team will build a working product for a startup idea of your own. Pick a real problem, build one feature that solves it, put it online, and pitch it on Demo Day.</p>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="mono kicker">JADE 2027 · 7-day sprint</p>
+        <h1>Build a startup in 7 days</h1>
+        <p class="sub">Pick a problem. Build one feature. Ship it. Pitch it.</p>
+        <div class="actions">
+          <a class="pill solid" href="#day-1">Start Day 1</a>
+          <a class="pill" href="#week">See the week</a>
+        </div>
+        <label class="team">
+          <span class="mono">Team</span>
+          <input id="team-name" type="text" placeholder="your team name" maxlength="40" autocomplete="off" value="${esc(state.team || "")}">
+        </label>
+      </div>
+      <div class="collage" aria-label="Days">${blocks}</div>
     </section>
 
-    <div class="deliverable">
-      <div class="icon" aria-hidden="true">★</div>
-      <p><strong>By Day 7 your team ships:</strong> a live web app with one working feature, a landing page that explains it, a public link, and a 3-minute pitch.</p>
+    <section class="center" id="week">
+      <h2>From idea to Demo Day</h2>
+      <p class="sub">One live app, one feature, one pitch.</p>
+    </section>
+
+    <section class="card list">${rows}</section>
+
+    <div class="split">
+      <section class="card">
+        <p class="mono kicker">A typical day</p>
+        <ol class="timeline">${A_DAY.map(([t, w]) => `<li><span class="mono">${t}</span>${esc(w)}</li>`).join("")}</ol>
+      </section>
+      <section class="card">
+        <p class="mono kicker">AI rules</p>
+        <ul class="rules">${AI_RULES.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+      </section>
     </div>
-
-    <div class="week">${tiles}</div>
-
-    <div class="grid section">
-      ${win("schedule.txt", `
-        <h3>Every day looks like this</h3>
-        <div class="table-scroll"><table>
-          <thead><tr><th>Time</th><th>Block</th><th>What happens</th></tr></thead>
-          <tbody>${RHYTHM.map(([t, b, w]) => `<tr><td>${t}</td><td>${esc(b)}</td><td>${esc(w)}</td></tr>`).join("")}</tbody>
-        </table></div>`)}
-      ${win("ai_rules.txt", `<h3>How we use AI</h3>${dots(GUIDE.aiRules.map(esc))}`, "amber", "aside")}
-    </div>
-
-    <div class="pager"><span></span><a class="btn primary" href="#day-1">Start Day 1 →</a></div>
   `;
 }
 
 function dayView(d) {
   const done = dayDone(d);
   const total = d.checklist.length;
-  const prev = d.n > 1 ? `<a class="btn" href="#day-${d.n - 1}">← Day ${d.n - 1}</a>` : `<a class="btn" href="#overview">← Overview</a>`;
-  const next = d.n < DAYS.length ? `<a class="btn primary" href="#day-${d.n + 1}">Day ${d.n + 1} →</a>` : `<a class="btn primary" href="#overview">Back to overview</a>`;
-
-  const checklist = `
-    <div class="check-head">
-      <h3 id="cl-${d.n}">Checklist</h3>
-      <span class="check-count" id="day-count">${done} / ${total}</span>
-    </div>
-    <span class="mini-bar" aria-hidden="true"><span id="day-bar" style="width:${pct(done, total)}%"></span></span>
-    <ul class="checklist">
-      ${d.checklist.map((i) => `
-        <li><label class="check">
-          <input type="checkbox" data-id="${esc(i.id)}"${state.checks[i.id] ? " checked" : ""}>
-          <span>${esc(i.text)}</span>
-        </label></li>`).join("")}
-    </ul>
-    <div class="all-done${done === total ? " show" : ""}" id="all-done">&gt; day_${d.n} complete. nice work!</div>`;
+  const prev = d.n > 1 ? `<a class="pill" href="#day-${d.n - 1}">← Day ${d.n - 1}</a>` : `<a class="pill" href="#overview">← Overview</a>`;
+  const next = d.n < DAYS.length ? `<a class="pill solid" href="#day-${d.n + 1}">Day ${d.n + 1} →</a>` : `<a class="pill solid" href="#overview">Overview →</a>`;
 
   return `
-    <section class="day-head">
-      <p class="eyebrow">Day ${d.n} / ${DAYS.length}</p>
-      <h2>${esc(d.title)}</h2>
-      <p class="lead">${esc(d.goal)}</p>
+    <section class="hero day-hero h${d.n}">
+      <div class="hero-text">
+        <p class="mono kicker">Day ${pad(d.n)} / ${pad(DAYS.length)}</p>
+        <h1>${esc(d.title)}</h1>
+        <p class="sub">${esc(d.goal)}</p>
+        <p class="done-when"><span class="mono">Done when</span>${esc(d.done)}</p>
+      </div>
     </section>
 
-    <div class="deliverable">
-      <div class="icon" aria-hidden="true">✓</div>
-      <p><strong>By the end of today:</strong> ${esc(d.deliverable)}</p>
-    </div>
+    <div class="split day-split">
+      <section class="card" aria-labelledby="cl-${d.n}">
+        <div class="check-head">
+          <h2 id="cl-${d.n}">Checklist</h2>
+          <span class="mono count" id="day-count">${done}/${total}</span>
+        </div>
+        <div class="line" aria-hidden="true"><span id="day-bar" style="width:${pct(done, total)}%"></span></div>
+        <ul class="checklist">
+          ${d.checklist.map((i) => `
+            <li><label class="check">
+              <input type="checkbox" data-id="${esc(i.id)}"${state.checks[i.id] ? " checked" : ""}>
+              <span>${esc(i.text)}</span>
+            </label></li>`).join("")}
+        </ul>
+        <p class="all-done${done === total ? " show" : ""}" id="all-done">Day ${d.n} done. Nice.</p>
+      </section>
 
-    <div class="grid">
-      ${win(`checklist_day${d.n}.txt`, checklist, "", "section", `aria-labelledby="cl-${d.n}"`)}
-      ${win("tips.txt", `<h3>AI + team tips</h3>${dots(d.ai.map(esc))}`, "amber", "aside")}
+      <aside class="side">
+        <section class="card">
+          <p class="mono kicker">Tips</p>
+          <ul class="rules">${d.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+        </section>
+        <div class="pager">${prev}${next}</div>
+      </aside>
     </div>
-
-    <div class="pager">${prev}${next}</div>
   `;
 }
 
 function render(focus) {
   const route = currentRoute();
-  renderTabs(route);
+  renderNav(route);
   renderProgress();
   const view = $("#view");
   if (route.kind === "day") {
     view.innerHTML = dayView(DAYS[route.n - 1]);
-    document.title = `Day ${route.n} · JADE 2027 Sprint`;
+    document.title = `Day ${route.n} · JADE 2027`;
   } else {
     view.innerHTML = overviewView();
     document.title = "JADE 2027 · 7-Day Startup Sprint";
@@ -356,10 +324,10 @@ document.addEventListener("change", (e) => {
   if (route.kind === "day") {
     const d = DAYS[route.n - 1];
     const done = dayDone(d);
-    $("#day-count").textContent = `${done} / ${d.checklist.length}`;
+    $("#day-count").textContent = `${done}/${d.checklist.length}`;
     $("#day-bar").style.width = pct(done, d.checklist.length) + "%";
     $("#all-done").classList.toggle("show", done === d.checklist.length);
-    renderTabs(route);
+    renderNav(route);
   }
   renderProgress();
 });
@@ -370,12 +338,20 @@ document.addEventListener("input", (e) => {
   save();
 });
 
+// "See the week" scrolls instead of changing the route
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href="#week"]');
+  if (!a) return;
+  e.preventDefault();
+  $("#week").scrollIntoView({ behavior: "smooth" });
+});
+
 const resetBtn = $("#reset");
 let resetTimer;
 resetBtn.addEventListener("click", () => {
   if (!resetBtn.classList.contains("confirm")) {
     resetBtn.classList.add("confirm");
-    resetBtn.textContent = "Click again to erase all checkmarks";
+    resetBtn.textContent = "Click again to clear all checkmarks";
     resetTimer = setTimeout(() => {
       resetBtn.classList.remove("confirm");
       resetBtn.textContent = "Reset progress";
@@ -389,8 +365,6 @@ resetBtn.addEventListener("click", () => {
   resetBtn.textContent = "Reset progress";
   render(false);
 });
-
-$("#team-name").value = state.team || "";
 
 window.addEventListener("hashchange", () => render(true));
 render(false);
