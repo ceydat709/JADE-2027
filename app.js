@@ -7,21 +7,128 @@
 const DAYS = [
   {
     n: 1,
-    title: "Pick a problem",
-    goal: "Find a real problem. Choose one feature.",
-    done: "Problem statement, MVP statement, paper sketches.",
+    title: "Track, idea + plan",
+    goal: "Pick a track, find a problem, plan one feature.",
+    done: "Your challenge sentence, PLAN.md in your repo, AI ready to build.",
+    challenge: "Build a product that helps [who] to [do what] so they can [result].",
     tips: ["AI can be wrong. Check what it says.", "Smaller idea, better demo."],
     checklist: [
-      { id: "d1-team", text: "Joined a team of 3–4" },
-      { id: "d1-problem", text: "Wrote our problem statement" },
-      { id: "d1-ai-research", text: "Researched existing tools with AI and checked one myself" },
-      { id: "d1-classmates", text: "Asked 3 classmates about the problem" },
-      { id: "d1-dump", text: "Listed every possible feature" },
-      { id: "d1-one", text: "Picked ONE core feature (rest on the “Later” list)" },
-      { id: "d1-mvp", text: "Wrote our MVP statement" },
-      { id: "d1-flow", text: "Drew the user flow in 5 steps or fewer" },
-      { id: "d1-sketch", text: "Sketched 3–5 screens on paper" },
-      { id: "d1-approved", text: "Instructor approved our MVP statement" },
+      { id: "d1b-track", text: "Picked a track (or created my own)" },
+      { id: "d1b-problems", text: "Wrote 5 problems from my track" },
+      { id: "d1b-person", text: "Picked one problem and one specific person" },
+      { id: "d1b-ideas", text: "Sketched 8 ideas and brainstormed with AI" },
+      { id: "d1b-challenge", text: "Wrote my challenge sentence" },
+      { id: "d1b-one", text: "Picked ONE core feature (rest on my “Later” list)" },
+      { id: "d1b-flow", text: "Drew my user flow in 5 steps or fewer" },
+      { id: "d1b-sketch", text: "Sketched my screens on paper" },
+      { id: "d1b-plan", text: "Wrote PLAN.md in my repo" },
+      { id: "d1b-buddy", text: "A plan buddy explained my product back to me" },
+      { id: "d1b-ai", text: "Set up my AI tool in VS Code" },
+      { id: "d1b-agents", text: "Added AGENTS.md and the explain-feature skill" },
+      { id: "d1b-first", text: "AI built my first screen from PLAN.md" },
+      { id: "d1b-approved", text: "Instructor approved my plan" },
+    ],
+    resources: [
+      {
+        title: "Tracks",
+        pills: ["Education", "Health & wellbeing", "Sustainability", "Community", "Create your own"],
+        text: "Creating your own? In 5 minutes, write its **name**, **who it serves**, and **three problems** that group really has.",
+      },
+      {
+        title: "The AI loop",
+        steps: ["Plan", "Prompt", "Run it", "Explain", "Commit"],
+        text: "AI writes the code. You own the product: know what each feature does, which file it's in, and where the data goes.",
+      },
+      {
+        title: "Brainstorm with AI",
+        code: `I'm a beginner coder with 6 days to build a simple website.
+My track is [track]. The problem: [problem].
+The person I'm helping: [person].
+Give me 10 different product ideas, from the simplest to the boldest.
+For each, describe the one main thing a user would do in it.`,
+      },
+      {
+        title: "PLAN.md template",
+        text: "Put this in the top folder of your repo. **How it works** is the part you'll explain on Demo Day.",
+        code: `# [Product name]
+
+## Challenge
+Build a product that helps [who] to [do what] so they can [result].
+
+## The person
+[Who they are, what they do today, what's annoying about it]
+
+## The one core feature
+[One sentence]
+
+## How it works (plain English)
+1. The user opens the site and sees ...
+2. They type / click ...
+3. The app saves ... and shows ...
+
+## Screens
+- [Screen name]: [what's on it]
+
+## Later (not this week)
+- ...
+
+## Tech
+Plain HTML, CSS and JavaScript. Data saved in the browser (localStorage).
+Hosted on GitHub Pages.
+
+## Made by
+[Your name] · [Your track]`,
+      },
+      {
+        title: "Prompts to copy",
+        code: `BUILD: Read PLAN.md. Build only [one step]. Use plain HTML, CSS and
+JavaScript. Keep it simple. Then explain in 3 bullets what you changed.
+
+EXPLAIN: Explain how [feature] works, like I'm new to coding. Which file
+is it in, and where does the data go?
+
+FIX: When I [do this], [this happens] instead of [what I expected].
+Here's the error from the console: [paste]. Explain the cause, then fix it.`,
+      },
+      {
+        title: "AGENTS.md",
+        text: "Rules your AI reads before every request. Save it in the top folder of your repo.",
+        code: `# Instructions for AI
+
+- Read PLAN.md first. Only build what's in it.
+- I'm a beginner. Use plain HTML, CSS and JavaScript. No frameworks.
+- Save data in localStorage. No backend, no API keys.
+- Change one thing at a time and keep files short.
+- After every change, explain in 3 bullets what changed and how it works.`,
+      },
+      {
+        title: "Skill: explain-feature",
+        text: "A skill teaches your AI one repeatable task. Save this as \`.agents/skills/explain-feature/SKILL.md\`. Skills in VS Code chat need Copilot Student.",
+        code: `---
+name: explain-feature
+description: Use when a student asks how a feature works or what some code does.
+---
+
+# Explain a feature to a beginner
+
+1. Say what the feature does for the user in one sentence.
+2. List the files involved and what each one does.
+3. Walk through what happens step by step when the user clicks or types.
+4. Say where the data is saved.
+5. Use no jargon without explaining it. Keep it under 150 words.`,
+      },
+      {
+        title: "AI tools + links",
+        links: [
+          ["GitHub Copilot in VS Code", "https://code.visualstudio.com/docs/copilot/overview"],
+          ["Copilot free for students (GitHub Education)", "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students"],
+          ["Claude (18+ only)", "https://claude.ai"],
+          ["VS Code: custom instructions", "https://code.visualstudio.com/docs/copilot/customization/custom-instructions"],
+          ["Copilot: agent skills", "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills"],
+          ["Agent Skills open standard", "https://agentskills.io"],
+          ["Claude Code: skills", "https://code.claude.com/docs/en/skills"],
+        ],
+      },
     ],
   },
   {
@@ -33,13 +140,13 @@ const DAYS = [
     checklist: [
       { id: "d2-hand", text: "Built a page by hand (heading, paragraph, image, link)" },
       { id: "d2-css", text: "Changed 5 CSS properties and saw what they do" },
-      { id: "d2-github", text: "Created a GitHub account and joined our team repo" },
-      { id: "d2-live", text: "Our site is live on GitHub Pages" },
-      { id: "d2-screen", text: "Built my screen from our sketch (AI + my own edits)" },
-      { id: "d2-style", text: "Team colors and font are in one shared CSS file" },
+      { id: "d2-github", text: "Created my project repo on GitHub" },
+      { id: "d2-live", text: "My site is live on GitHub Pages" },
+      { id: "d2-screen", text: "Built my screens from my sketches with AI" },
+      { id: "d2-style", text: "Picked 2 colors and 1 font, saved in one CSS file" },
       { id: "d2-flow", text: "All pages link into a click-through flow" },
       { id: "d2-landing", text: "Landing page has problem, solution and a “Try it” button" },
-      { id: "d2-explain", text: "I can explain one line of code I didn't write" },
+      { id: "d2-explain", text: "I can explain how my pages link together" },
     ],
   },
   {
@@ -52,7 +159,7 @@ const DAYS = [
       { id: "d3-todo-hand", text: "Built the to-do app by hand" },
       { id: "d3-todo-ai", text: "Built it with AI and compared the two" },
       { id: "d3-console", text: "Read an error in the console and got AI to explain it" },
-      { id: "d3-steps", text: "Wrote our feature as 3–5 plain-English steps" },
+      { id: "d3-steps", text: "Wrote my feature as 3–5 plain-English steps" },
       { id: "d3-step-by-step", text: "Built the feature one step at a time" },
       { id: "d3-commits", text: "Committed after each working step" },
       { id: "d3-real-data", text: "Replaced fake data with data the user creates" },
@@ -67,7 +174,7 @@ const DAYS = [
     tips: ["Behind? Skip the upgrade.", "Never put API keys on GitHub."],
     checklist: [
       { id: "d4-ls-todo", text: "Added saving to the to-do app" },
-      { id: "d4-ls-app", text: "Our app keeps data after a refresh" },
+      { id: "d4-ls-app", text: "My app keeps data after a refresh" },
       { id: "d4-empty", text: "Added an empty state" },
       { id: "d4-reset", text: "Users can delete or reset data" },
       { id: "d4-live", text: "Checked it works at the live URL" },
@@ -86,8 +193,8 @@ const DAYS = [
       { id: "d5-landing", text: "Landing page matches the app" },
       { id: "d5-phone", text: "Tested and fixed on a phone" },
       { id: "d5-name", text: "App has a name and logo" },
-      { id: "d5-tested", text: "3+ classmates tested our app" },
-      { id: "d5-tester", text: "I tested another team's app" },
+      { id: "d5-tested", text: "3+ classmates tested my app" },
+      { id: "d5-tester", text: "I tested a classmate's app" },
       { id: "d5-sort", text: "Sorted findings: broken, confusing, nice-to-have" },
       { id: "d5-broken", text: "Fixed everything broken" },
       { id: "d5-confusing", text: "Fixed the biggest confusing thing" },
@@ -107,9 +214,8 @@ const DAYS = [
       { id: "d6-readme", text: "README written" },
       { id: "d6-slides", text: "5 slides done" },
       { id: "d6-script", text: "Demo script written" },
-      { id: "d6-parts", text: "Every teammate has a speaking part" },
       { id: "d6-rehearse", text: "Rehearsed twice with a timer" },
-      { id: "d6-feedback", text: "Rehearsed in front of another team" },
+      { id: "d6-feedback", text: "Rehearsed in front of a classmate" },
       { id: "d6-backup", text: "Recorded a 30-second backup video of the demo" },
     ],
   },
@@ -118,14 +224,14 @@ const DAYS = [
     title: "Demo Day",
     goal: "Pitch it live.",
     done: "A 3-minute pitch and Q&A.",
-    tips: ["Anyone on the team can explain the code.", "You shipped. Celebrate."],
+    tips: ["Know how each feature works.", "You shipped. Celebrate."],
     checklist: [
       { id: "d7-rehearsal", text: "Final rehearsal on the real projector" },
       { id: "d7-url", text: "Live URL opens on the demo computer" },
       { id: "d7-backup", text: "Backup video ready" },
       { id: "d7-pitched", text: "We pitched!" },
       { id: "d7-reflection", text: "Wrote my reflection" },
-      { id: "d7-next", text: "Team decided what's next for our app" },
+      { id: "d7-next", text: "Decided what's next for my app" },
     ],
   },
 ];
@@ -427,6 +533,11 @@ function dayView(d) {
       </div>
     </section>
 
+    ${d.challenge ? `<div class="challenge">
+      <span class="mono notice-tag">Your challenge</span>
+      <p>${esc(d.challenge)}</p>
+    </div>` : ""}
+
     <div class="split day-split">
       <section class="card" aria-labelledby="cl-${d.n}">
         <div class="check-head">
@@ -452,7 +563,23 @@ function dayView(d) {
         <div class="pager">${prev}${next}</div>
       </aside>
     </div>
+
+    ${d.resources ? `<section class="resources">
+      <h2>Templates + resources</h2>
+      <div class="res-grid">${d.resources.map(resourceCard).join("")}</div>
+    </section>` : ""}
   `;
+}
+
+function resourceCard(r) {
+  const parts = [];
+  if (r.pills) parts.push(`<ul class="res-pills">${r.pills.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`);
+  if (r.steps) parts.push(`<ol class="loop-steps res-loop">${r.steps.map((p) => `<li><b>${esc(p)}</b></li>`).join("")}</ol>`);
+  if (r.text) parts.push(`<p>${fmt(r.text)}</p>`);
+  if (r.code) parts.push(`<div class="code has-copy"><button type="button" class="copy">Copy</button><pre><code>${esc(r.code)}</code></pre></div>`);
+  if (r.links) parts.push(`<ul class="rules res-links">${r.links.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a></li>`).join("")}</ul>`);
+  const wide = r.code ? " wide" : "";
+  return `<article class="card res${wide}"><h3>${esc(r.title)}</h3>${parts.join("")}</article>`;
 }
 
 /* Tiny formatter: escapes, then turns **bold** and `code` into tags */
@@ -503,7 +630,7 @@ function renderPart(p, id, kicker, extra) {
   const steps = p.steps.map((s) => {
     const step = typeof s === "string" ? { text: s } : s;
     const code = step.code
-      ? `<div class="code${step.tree ? " tree" : ""}">
+      ? `<div class="code${step.tree ? " tree" : " has-copy"}">
            ${step.tree ? "" : '<button type="button" class="copy">Copy</button>'}
            <pre><code>${esc(step.code)}</code></pre>
          </div>`

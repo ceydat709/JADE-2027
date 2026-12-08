@@ -274,6 +274,7 @@ code { font-family: var(--mono); font-size: .88em; background: #eef2ee; border-r
 
 .code { position: relative; margin: .8rem 0 .2rem; border-radius: 14px; background: #131619; overflow: hidden; }
 .code pre { margin: 0; padding: 1.1rem 1.2rem; overflow-x: auto; }
+.code.has-copy pre { padding-top: 2.6rem; }
 .code code { background: none; padding: 0; color: #e8f5ee; font-size: .84rem; line-height: 1.6; }
 .code.tree code { color: #bfe8d4; }
 .copy {
@@ -338,6 +339,36 @@ code { font-family: var(--mono); font-size: .88em; background: #eef2ee; border-r
   .loop-steps li { padding: .5rem .15rem; font-size: .78rem; }
   .loop-steps li span { display: none; }
   .loop-steps li:not(:last-child)::after { right: -12px; }
+}
+
+/* ---------- Day resources ---------- */
+.challenge {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.25rem;
+  padding: 1.1rem 1.4rem; border-radius: var(--radius); background: var(--ink); color: #fff;
+}
+.challenge p { margin: 0; font-size: 1.15rem; font-weight: 500; letter-spacing: -.01em; }
+
+.resources { margin-top: 3.5rem; }
+.resources > h2 { margin-bottom: 1.25rem; }
+.res-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.res.wide { grid-column: 1 / -1; }
+.res h3 { margin: 0 0 .75rem; font-size: 1.2rem; font-weight: 600; letter-spacing: -.02em; }
+.res p { margin: 0 0 .75rem; color: var(--muted); }
+.res p:last-child { margin-bottom: 0; }
+.res .code { margin: .25rem 0 0; }
+.res-pills { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; margin: 0 0 .9rem; padding: 0; }
+.res-pills li { border: 1px solid var(--line); border-radius: 999px; padding: .3rem .8rem; font-size: .9rem; font-weight: 500; background: var(--bg); }
+.res-pills li:last-child { border-style: dashed; }
+.res-loop { margin-bottom: .9rem; gap: 16px; }
+.res-loop li { padding: .5rem .2rem; font-size: .85rem; }
+.res-loop li:not(:last-child)::after { right: -13px; }
+.res-links a { color: var(--ink); font-weight: 500; text-decoration-color: var(--mint-dark); text-underline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .res-grid { grid-template-columns: minmax(0, 1fr); }
+  .res-loop { gap: 12px; }
+  .res-loop li { font-size: .78rem; padding: .45rem 0; }
+  .res-loop li:not(:last-child)::after { right: -11px; }
 }
 
 /* ---------- Footer ---------- */
