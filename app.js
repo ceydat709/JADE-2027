@@ -316,22 +316,6 @@ git push`,
         "Now do Part 7 to go live. After that, every update is the same three commands: `git add .`, `git commit -m \"what you changed\"`, `git push`.",
       ],
     },
-    {
-      id: "cloning",
-      title: "Getting a project onto another computer",
-      short: "Cloning",
-      intro: "Switching laptops, or joining a teammate's repo? Copy it from GitHub to your computer. This is called cloning.",
-      steps: [
-        "**With GitHub Desktop:** click **File → Clone Repository**. Pick your repo from the **GitHub.com** tab, or paste its link on the **URL** tab. Next to **Local Path**, click **Choose…** to pick a folder, then click **Clone**.",
-        {
-          text: "**With the terminal:** copy the repo's link from the green **Code** button on GitHub, then run:",
-          code: `cd ~/Documents
-git clone https://github.com/their-username/their-project.git`,
-        },
-        "Before you start working each day, get your teammates' latest changes. In GitHub Desktop click **Fetch origin**, then **Pull origin**. In the terminal run `git pull`.",
-        "Joining a teammate's repo? They need to add you first: on their repo, **Settings → Collaborators → Add people**. Accept the invite from your email or GitHub notifications.",
-      ],
-    },
   ],
 };
 
