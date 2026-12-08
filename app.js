@@ -1,5 +1,5 @@
 /* JADE 2027 · 7-Day Startup Sprint
- * All content lives in DAYS, A_DAY and AI_RULES below. Edit text there.
+ * All content lives in DAYS, A_DAY, AI_RULES and PRE_JADE below. Edit text there.
  * Checklist progress is saved in this browser (localStorage).
  * Changing a checklist item's id clears that item for anyone who ticked it.
  */
@@ -146,6 +146,160 @@ const AI_RULES = [
   "Explain every line you ship.",
 ];
 
+const CONTACT_EMAIL = "ct3131@columbia.edu";
+
+/* Pre-JADE setup guide. Each step is text (use **bold** and `code`),
+ * optionally followed by a code block to copy. */
+const PRE_JADE = {
+  goal: "Before Day 1, every student has a GitHub account, the two apps installed and their own page live on the internet.",
+  parts: [
+    {
+      title: "Make a GitHub account",
+      short: "GitHub account",
+      intro: "GitHub is where your code lives online. Think of it as Google Drive for code, with a history of every change.",
+      steps: [
+        "Go to **github.com** and click **Sign up** in the top right.",
+        "Enter your email, make a password, and pick a username. Your username shows up in your website's link, so keep it simple (like `maya-codes`, not `xXmayaXx2011`).",
+        "If it asks about plans or personalization, choose **Free** and skip the rest.",
+        "You're in!",
+      ],
+    },
+    {
+      title: "Install VS Code",
+      short: "VS Code",
+      intro: "VS Code is the app you'll write code in. It's like Google Docs, but for code.",
+      steps: [
+        "Go to **code.visualstudio.com** and click the big download button. It picks the right version for your computer.",
+        "**Mac:** open the downloaded file, then drag **Visual Studio Code** into your **Applications** folder. **Windows:** open the installer and click **Next** until it finishes.",
+        "Open VS Code once to make sure it works. You can close it for now.",
+      ],
+    },
+    {
+      title: "Install GitHub Desktop and sign in",
+      short: "GitHub Desktop",
+      intro: "GitHub Desktop moves your code between your computer and GitHub with buttons instead of typing commands.",
+      steps: [
+        "Go to **desktop.github.com** and click **Download**.",
+        "**Mac:** open the download and drag **GitHub Desktop** into **Applications**. **Windows:** open the installer; it sets itself up.",
+        "Open GitHub Desktop and click the button to sign in to **GitHub.com**. (Don't see it? **Mac:** menu bar → **GitHub Desktop → Settings → Accounts → Sign Into GitHub.com**. **Windows:** **File → Options → Accounts → Sign Into GitHub.com**.)",
+        "A box pops up saying you'll sign in with your browser. Click **Continue With Browser**.",
+        "Your browser opens. Sign in to GitHub, then follow the prompts to go back to GitHub Desktop. If your browser asks to open GitHub Desktop, click **Open** or **Allow**.",
+        "If GitHub Desktop asks for your name and email for your commits, keep what it suggests and continue.",
+        "When you see your GitHub account in GitHub Desktop, you're connected.",
+      ],
+    },
+    {
+      title: "Make your first project (a “repository”)",
+      short: "First repo",
+      intro: "A repository, or **repo**, is just a project folder that Git keeps track of.",
+      steps: [
+        "In GitHub Desktop, click **Create a New Repository on your Hard Drive…** (or go to **File → New Repository**).",
+        "**Name:** type `my-first-site`. Use lowercase letters and dashes, no spaces.",
+        "**Local path:** leave it as it is. It saves into a **GitHub** folder inside **Documents**.",
+        "Check the box **Initialize this repository with a README**.",
+        "Click **Create repository**. Your project now exists on your computer.",
+      ],
+    },
+    {
+      title: "Add your files",
+      short: "Add files",
+      steps: [
+        "In the top menu, click **Repository → Open in Visual Studio Code**. VS Code opens your project, and you'll see `README.md` in the left sidebar.",
+        {
+          text: "Hover over the sidebar and use the **New File** and **New Folder** icons to build this structure:",
+          code: `my-first-site/
+├── README.md
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── app.js
+└── images/`,
+          tree: true,
+        },
+        {
+          text: "Click `index.html` and paste this in. Change the name to yours:",
+          code: `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>My first site</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1>Hi, I'm Maya!</h1>
+  <p>This is my first website.</p>
+  <button id="wave">Wave</button>
+  <script src="js/app.js"></script>
+</body>
+</html>`,
+        },
+        {
+          text: "Click `css/style.css` and paste:",
+          code: `body {
+  font-family: sans-serif;
+  text-align: center;
+  padding: 40px;
+  background: #eef7f2;
+}
+
+button {
+  font-size: 18px;
+  padding: 10px 20px;
+}`,
+        },
+        {
+          text: "Click `js/app.js` and paste:",
+          code: `document.getElementById("wave").addEventListener("click", function () {
+  alert("Hello from JavaScript!");
+});`,
+        },
+        "Save every file with **Cmd+S** (Mac) or **Ctrl+S** (Windows). A white dot on a file's tab means it isn't saved yet.",
+        "Check it: open your project folder (**Documents → GitHub → my-first-site**) and double-click `index.html`. GitHub Desktop can also open the folder for you from the **Repository** menu. Your page opens in the browser. Click the button!",
+      ],
+      note: "The `images` folder stays empty for now. Git skips empty folders, so it shows up on GitHub once you add a picture.",
+    },
+    {
+      title: "Save a snapshot and put it on GitHub",
+      short: "Commit + publish",
+      intro: "A **commit** is a saved snapshot of your project. **Publishing** uploads it to GitHub.",
+      steps: [
+        "Go back to GitHub Desktop. On the left you'll see your new files listed with checkmarks.",
+        "At the bottom left, type a short message in the summary box, like `Add my first page`.",
+        "Click **Commit to main**. (The button shows your branch name, which is usually `main`.)",
+        "Click **Publish repository** at the top.",
+        "Uncheck **Keep this code private**. Free GitHub accounts can only make websites from public repos.",
+        "Click **Publish Repository**. Your code is now on GitHub!",
+      ],
+    },
+    {
+      title: "Put your site on the internet",
+      short: "Go live",
+      steps: [
+        "Open your repo on GitHub. Go to **github.com/your-username/my-first-site**, or in GitHub Desktop use **Repository → View on GitHub**.",
+        "Click the **Settings** tab at the top of the repo. (If you don't see it, click the **···** menu, then **Settings**.)",
+        "In the left sidebar, find the section called **Code, planning, and automation** and click **Pages**.",
+        "Under **Build and deployment**, find **Source** and choose **Deploy from a branch**.",
+        "Under **Branch**, click the dropdown that says **None** and choose **main**. Leave the folder dropdown next to it on **/ (root)**.",
+        "Click **Save**.",
+        "Wait a few minutes (it can take up to 10), then refresh the Pages settings page. Click **Visit site** at the top. Your link looks like `https://your-username.github.io/my-first-site/`.",
+        "You're on the web!!! Send the link to a friend or family member.",
+      ],
+    },
+    {
+      title: "Make a change and watch it update",
+      short: "Update it",
+      intro: "This is the loop you'll use all week: **edit → save → commit → push → refresh**.",
+      steps: [
+        "In VS Code, change your heading in `index.html` to something new, and save.",
+        "In GitHub Desktop, type a summary like `Update heading` and click **Commit to main**.",
+        "Click **Push origin** at the top. This sends your new snapshot to GitHub.",
+        "Wait a few minutes (up to 10), then refresh your live site. If you still see the old version, press **Cmd+Shift+R** (Mac) or **Ctrl+Shift+R** (Windows) to force a full refresh.",
+      ],
+    },
+  ],
+};
+
 /* ---------- Storage (safe if blocked) ---------- */
 const KEY = "jade2027-sprint-v1";
 const store = {
@@ -168,6 +322,7 @@ const dayDone = (d) => d.checklist.filter((i) => state.checks[i.id]).length;
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 
 function currentRoute() {
+  if (location.hash === "#pre-jade") return { kind: "pre" };
   const m = location.hash.match(/^#day-(\d)$/);
   const n = m ? Number(m[1]) : 0;
   return n >= 1 && n <= DAYS.length ? { kind: "day", n } : { kind: "overview" };
@@ -183,6 +338,7 @@ function renderNav(route) {
   }).join("");
   $("#nav-links").innerHTML =
     `<a class="nav-link" href="#overview"${route.kind === "overview" ? ' aria-current="page"' : ""}>Overview</a>` +
+    `<a class="nav-link" href="#pre-jade"${route.kind === "pre" ? ' aria-current="page"' : ""}>Pre-JADE</a>` +
     `<span class="steps">${days}</span>`;
 }
 
@@ -230,6 +386,12 @@ function overviewView() {
       <div class="collage" aria-label="Days">${blocks}</div>
     </section>
 
+    <a class="notice" href="#pre-jade">
+      <span class="mono notice-tag">Start here</span>
+      <span class="notice-text">Do Pre-JADE first: get GitHub set up and your first page online.</span>
+      <span class="row-arrow" aria-hidden="true">→</span>
+    </a>
+
     <section class="center" id="week">
       <h2>From idea to Demo Day</h2>
       <p class="sub">One live app, one feature, one pitch.</p>
@@ -253,7 +415,7 @@ function overviewView() {
 function dayView(d) {
   const done = dayDone(d);
   const total = d.checklist.length;
-  const prev = d.n > 1 ? `<a class="pill" href="#day-${d.n - 1}">← Day ${d.n - 1}</a>` : `<a class="pill" href="#overview">← Overview</a>`;
+  const prev = d.n > 1 ? `<a class="pill" href="#day-${d.n - 1}">← Day ${d.n - 1}</a>` : `<a class="pill" href="#pre-jade">← Pre-JADE</a>`;
   const next = d.n < DAYS.length ? `<a class="pill solid" href="#day-${d.n + 1}">Day ${d.n + 1} →</a>` : `<a class="pill solid" href="#overview">Overview →</a>`;
 
   return `
@@ -294,6 +456,61 @@ function dayView(d) {
   `;
 }
 
+/* Tiny formatter: escapes, then turns **bold** and `code` into tags */
+const fmt = (s) => esc(s)
+  .replace(/`([^`]+)`/g, "<code>$1</code>")
+  .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+
+const contact = () =>
+  `<p class="contact">Questions? Feel free to email me at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>`;
+
+function preJadeView() {
+  const chips = PRE_JADE.parts.map((p, i) =>
+    `<button type="button" class="chip" data-jump="part-${i + 1}"><span class="mono">${pad(i + 1)}</span>${esc(p.short)}</button>`
+  ).join("");
+
+  const parts = PRE_JADE.parts.map((p, i) => {
+    const steps = p.steps.map((s) => {
+      const step = typeof s === "string" ? { text: s } : s;
+      const code = step.code
+        ? `<div class="code${step.tree ? " tree" : ""}">
+             ${step.tree ? "" : '<button type="button" class="copy">Copy</button>'}
+             <pre><code>${esc(step.code)}</code></pre>
+           </div>`
+        : "";
+      return `<li><p>${fmt(step.text)}</p>${code}</li>`;
+    }).join("");
+    return `<section class="card part" id="part-${i + 1}">
+      <p class="mono kicker">Part ${pad(i + 1)}</p>
+      <h2>${esc(p.title)}</h2>
+      ${p.intro ? `<p class="part-intro">${fmt(p.intro)}</p>` : ""}
+      <ol class="steps-list">${steps}</ol>
+      ${p.note ? `<p class="part-note">${fmt(p.note)}</p>` : ""}
+    </section>`;
+  }).join("");
+
+  return `
+    <section class="hero day-hero h-pre">
+      <div class="hero-text">
+        <p class="mono kicker">Before Day 1</p>
+        <h1>Pre-JADE: get set up</h1>
+        <p class="sub">${esc(PRE_JADE.goal)}</p>
+        ${contact()}
+      </div>
+    </section>
+
+    <nav class="chips" aria-label="Parts">${chips}</nav>
+
+    <div class="parts">${parts}</div>
+
+    <section class="card end">
+      <h2>All set?</h2>
+      ${contact()}
+      <div class="actions"><a class="pill solid" href="#day-1">Go to Day 1 →</a></div>
+    </section>
+  `;
+}
+
 function render(focus) {
   const route = currentRoute();
   renderNav(route);
@@ -302,6 +519,9 @@ function render(focus) {
   if (route.kind === "day") {
     view.innerHTML = dayView(DAYS[route.n - 1]);
     document.title = `Day ${route.n} · JADE 2027`;
+  } else if (route.kind === "pre") {
+    view.innerHTML = preJadeView();
+    document.title = "Pre-JADE · JADE 2027";
   } else {
     view.innerHTML = overviewView();
     document.title = "JADE 2027 · 7-Day Startup Sprint";
@@ -344,6 +564,31 @@ document.addEventListener("click", (e) => {
   if (!a) return;
   e.preventDefault();
   $("#week").scrollIntoView({ behavior: "smooth" });
+});
+
+// Part chips scroll to their part; Copy buttons copy their code block
+document.addEventListener("click", async (e) => {
+  const chip = e.target.closest("[data-jump]");
+  if (chip) {
+    const target = document.getElementById(chip.dataset.jump);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  const btn = e.target.closest(".copy");
+  if (!btn) return;
+  const text = btn.parentElement.querySelector("code").textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.textContent = "Copied!";
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(btn.parentElement.querySelector("code"));
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    btn.textContent = "Press Cmd/Ctrl+C";
+  }
+  setTimeout(() => { btn.textContent = "Copy"; }, 1800);
 });
 
 const resetBtn = $("#reset");
