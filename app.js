@@ -142,7 +142,7 @@ const PRE_JADE = {
       short: "GitHub account",
       intro: "GitHub is where your code lives online. Think of it as Google Drive for code, with a history of every change.",
       steps: [
-        "Go to **github.com** and click **Sign up** in the top right.",
+        "Go to [github.com](https://github.com) and click **Sign up** in the top right.",
         "Enter your email, make a password, and pick a username. Your username shows up in your website's link, so keep it simple (like `maya-codes`, not `xXmayaXx2011`).",
         "If it asks about plans or personalization, choose **Free** and skip the rest.",
         "You're in!",
@@ -153,7 +153,7 @@ const PRE_JADE = {
       short: "VS Code",
       intro: "VS Code is the app you'll write code in. It's like Google Docs, but for code.",
       steps: [
-        "Go to **code.visualstudio.com** and click the big download button. It picks the right version for your computer.",
+        "Go to [code.visualstudio.com](https://code.visualstudio.com) and click the big download button. It picks the right version for your computer.",
         "**Mac:** open the downloaded file, then drag **Visual Studio Code** into your **Applications** folder. **Windows:** open the installer and click **Next** until it finishes.",
         "Open VS Code once to make sure it works. You can close it for now.",
       ],
@@ -162,8 +162,9 @@ const PRE_JADE = {
       title: "Install GitHub Desktop and sign in",
       short: "GitHub Desktop",
       intro: "GitHub Desktop moves your code between your computer and GitHub with buttons instead of typing commands.",
+      warning: "GitHub Desktop is optional. If you'd rather use the terminal, skip Parts 3, 4 and 6 and follow [Using the terminal instead](#terminal) below. Everything else stays the same.",
       steps: [
-        "Go to **desktop.github.com** and click **Download**.",
+        "Go to [desktop.github.com](https://desktop.github.com) and click **Download**.",
         "**Mac:** open the download and drag **GitHub Desktop** into **Applications**. **Windows:** open the installer; it sets itself up.",
         "Open GitHub Desktop and click the button to sign in to **GitHub.com**. (Don't see it? **Mac:** menu bar → **GitHub Desktop → Settings → Accounts → Sign Into GitHub.com**. **Windows:** **File → Options → Accounts → Sign Into GitHub.com**.)",
         "A box pops up saying you'll sign in with your browser. Click **Continue With Browser**.",
@@ -252,7 +253,7 @@ button {
         "At the bottom left, type a short message in the summary box, like `Add my first page`.",
         "Click **Commit to main**. (The button shows your branch name, which is usually `main`.)",
         "Click **Publish repository** at the top.",
-        "Uncheck **Keep this code private**. Free GitHub accounts can only make websites from public repos.",
+        { text: "Uncheck **Keep this code private**. Free GitHub accounts can only make websites from public repos.", figure: "publish" },
         "Click **Publish Repository**. Your code is now on GitHub!",
       ],
     },
@@ -265,20 +266,70 @@ button {
         "In the left sidebar, find the section called **Code, planning, and automation** and click **Pages**.",
         "Under **Build and deployment**, find **Source** and choose **Deploy from a branch**.",
         "Under **Branch**, click the dropdown that says **None** and choose **main**. Leave the folder dropdown next to it on **/ (root)**.",
-        "Click **Save**.",
+        { text: "Click **Save**.", figure: "pages" },
         "Wait a few minutes (it can take up to 10), then refresh the Pages settings page. Click **Visit site** at the top. Your link looks like `https://your-username.github.io/my-first-site/`.",
-        "You're on the web!!! Send the link to a friend or family member.",
+        "You're on the web!!!",
       ],
     },
     {
       title: "Make a change and watch it update",
       short: "Update it",
-      intro: "This is the loop you'll use all week: **edit → save → commit → push → refresh**.",
+      intro: "This is the loop you'll use all week:",
+      figure: "loop",
       steps: [
         "In VS Code, change your heading in `index.html` to something new, and save.",
         "In GitHub Desktop, type a summary like `Update heading` and click **Commit to main**.",
         "Click **Push origin** at the top. This sends your new snapshot to GitHub.",
         "Wait a few minutes (up to 10), then refresh your live site. If you still see the old version, press **Cmd+Shift+R** (Mac) or **Ctrl+Shift+R** (Windows) to force a full refresh.",
+      ],
+    },
+  ],
+  extras: [
+    {
+      id: "terminal",
+      title: "Using the terminal instead",
+      short: "Terminal",
+      intro: "This replaces Parts 3, 4 and 6. You make the repo on GitHub's website, copy it to your computer, then save and upload with commands.",
+      steps: [
+        "Check you have Git. **Mac:** open **Terminal** and run `git --version`. If Git isn't installed, your Mac offers to install it; click **Install**. **Windows:** download Git from [git-scm.com](https://git-scm.com/downloads), install it, then open **Git Bash**.",
+        {
+          text: "Tell Git who you are (one time only). Use the email from your GitHub account:",
+          code: `git config --global user.name "Your Name"
+git config --global user.email "you@example.com"`,
+        },
+        "On [github.com](https://github.com), click the **+** in the top right, then **New repository**. Name it `my-first-site`, choose **Public**, turn on the option to add a **README**, and click **Create repository**.",
+        "On your new repo's page, click the green **Code** button and copy the **HTTPS** link.",
+        {
+          text: "Copy the repo to your computer (this is called **cloning**). Paste your link after `git clone`:",
+          code: `cd ~/Documents
+git clone https://github.com/your-username/my-first-site.git
+cd my-first-site`,
+        },
+        "In VS Code, click **File → Open Folder** and open **Documents → my-first-site**. Now follow Part 5 to add your files.",
+        {
+          text: "Save a snapshot and upload it. Run these from inside your `my-first-site` folder:",
+          code: `git add .
+git commit -m "Add my first page"
+git push`,
+        },
+        "The first time you push, Git asks for your username and password. **Your GitHub password won't work here.** Instead, make a token on GitHub: profile picture → **Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token**, tick **repo**, and paste the token as the password. On Windows, Git may open a browser window to sign in instead; that works too.",
+        "Now do Part 7 to go live. After that, every update is the same three commands: `git add .`, `git commit -m \"what you changed\"`, `git push`.",
+      ],
+    },
+    {
+      id: "cloning",
+      title: "Getting a project onto another computer",
+      short: "Cloning",
+      intro: "Switching laptops, or joining a teammate's repo? Copy it from GitHub to your computer. This is called cloning.",
+      steps: [
+        "**With GitHub Desktop:** click **File → Clone Repository**. Pick your repo from the **GitHub.com** tab, or paste its link on the **URL** tab. Next to **Local Path**, click **Choose…** to pick a folder, then click **Clone**.",
+        {
+          text: "**With the terminal:** copy the repo's link from the green **Code** button on GitHub, then run:",
+          code: `cd ~/Documents
+git clone https://github.com/their-username/their-project.git`,
+        },
+        "Before you start working each day, get your teammates' latest changes. In GitHub Desktop click **Fetch origin**, then **Pull origin**. In the terminal run `git pull`.",
+        "Joining a teammate's repo? They need to add you first: on their repo, **Settings → Collaborators → Add people**. Accept the invite from your email or GitHub notifications.",
       ],
     },
   ],
@@ -369,7 +420,6 @@ function overviewView() {
 
     <section class="center" id="week">
       <h2>From idea to Demo Day</h2>
-      <p class="sub">One live app, one feature, one pitch.</p>
     </section>
 
     <section class="card list">${rows}</section>
@@ -424,35 +474,80 @@ function dayView(d) {
 /* Tiny formatter: escapes, then turns **bold** and `code` into tags */
 const fmt = (s) => esc(s)
   .replace(/`([^`]+)`/g, "<code>$1</code>")
-  .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, text, url) => url.startsWith("#")
+    ? `<a href="#" data-jump="${url.slice(1)}">${text}</a>`
+    : `<a href="${url}" target="_blank" rel="noopener">${text} ↗</a>`);
+
+/* Simplified pictures of the screens students will see */
+const FIGURES = {
+  publish: `
+    <figure class="mock">
+      <div class="mock-window">
+        <div class="mock-title">Publish Repository</div>
+        <div class="mock-field"><span>Name</span><b>my-first-site</b></div>
+        <label class="mock-check"><span class="box"></span> Keep this code private <em class="mock-tag">leave unchecked</em></label>
+        <div class="mock-actions"><span class="mock-btn ghost">Cancel</span><span class="mock-btn">Publish Repository</span></div>
+      </div>
+      <figcaption>Simplified picture of the GitHub Desktop publish window</figcaption>
+    </figure>`,
+  pages: `
+    <figure class="mock">
+      <div class="mock-window">
+        <div class="mock-title">Build and deployment</div>
+        <div class="mock-row"><span class="mock-label">Source</span><span class="mock-select">Deploy from a branch ▾</span></div>
+        <div class="mock-row"><span class="mock-label">Branch</span><span class="mock-select hl">main ▾</span><span class="mock-select">/ (root) ▾</span><span class="mock-btn">Save</span></div>
+      </div>
+      <figcaption>Simplified picture of Settings → Pages on GitHub</figcaption>
+    </figure>`,
+  loop: `
+    <figure class="mock loop" aria-label="edit, save, commit, push, refresh">
+      <ol class="loop-steps">
+        <li><b>Edit</b><span>in VS Code</span></li>
+        <li><b>Save</b><span>Cmd/Ctrl+S</span></li>
+        <li><b>Commit</b><span>snapshot</span></li>
+        <li><b>Push</b><span>upload</span></li>
+        <li><b>Refresh</b><span>live site</span></li>
+      </ol>
+    </figure>`,
+};
 
 const contact = () =>
   `<p class="contact">Questions? Feel free to email me at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>`;
 
-function preJadeView() {
-  const chips = PRE_JADE.parts.map((p, i) =>
-    `<button type="button" class="chip" data-jump="part-${i + 1}"><span class="mono">${pad(i + 1)}</span>${esc(p.short)}</button>`
-  ).join("");
-
-  const parts = PRE_JADE.parts.map((p, i) => {
-    const steps = p.steps.map((s) => {
-      const step = typeof s === "string" ? { text: s } : s;
-      const code = step.code
-        ? `<div class="code${step.tree ? " tree" : ""}">
-             ${step.tree ? "" : '<button type="button" class="copy">Copy</button>'}
-             <pre><code>${esc(step.code)}</code></pre>
-           </div>`
-        : "";
-      return `<li><p>${fmt(step.text)}</p>${code}</li>`;
-    }).join("");
-    return `<section class="card part" id="part-${i + 1}">
-      <p class="mono kicker">Part ${pad(i + 1)}</p>
-      <h2>${esc(p.title)}</h2>
-      ${p.intro ? `<p class="part-intro">${fmt(p.intro)}</p>` : ""}
-      <ol class="steps-list">${steps}</ol>
-      ${p.note ? `<p class="part-note">${fmt(p.note)}</p>` : ""}
-    </section>`;
+function renderPart(p, id, kicker, extra) {
+  const steps = p.steps.map((s) => {
+    const step = typeof s === "string" ? { text: s } : s;
+    const code = step.code
+      ? `<div class="code${step.tree ? " tree" : ""}">
+           ${step.tree ? "" : '<button type="button" class="copy">Copy</button>'}
+           <pre><code>${esc(step.code)}</code></pre>
+         </div>`
+      : "";
+    const fig = step.figure ? FIGURES[step.figure] : "";
+    return `<li><p>${fmt(step.text)}</p>${code}${fig}</li>`;
   }).join("");
+  return `<section class="card part${extra ? " extra" : ""}" id="${id}">
+    <p class="mono kicker">${esc(kicker)}</p>
+    <h2>${esc(p.title)}</h2>
+    ${p.intro ? `<p class="part-intro">${fmt(p.intro)}</p>` : ""}
+    ${p.figure ? FIGURES[p.figure] : ""}
+    ${p.warning ? `<p class="warning">${fmt(p.warning)}</p>` : ""}
+    <ol class="steps-list">${steps}</ol>
+    ${p.note ? `<p class="part-note">${fmt(p.note)}</p>` : ""}
+  </section>`;
+}
+
+function preJadeView() {
+  const chips = [
+    ...PRE_JADE.parts.map((p, i) =>
+      `<button type="button" class="chip" data-jump="part-${i + 1}"><span class="mono">${pad(i + 1)}</span>${esc(p.short)}</button>`),
+    ...PRE_JADE.extras.map((p) =>
+      `<button type="button" class="chip alt" data-jump="${p.id}"><span class="mono">opt</span>${esc(p.short)}</button>`),
+  ].join("");
+
+  const parts = PRE_JADE.parts.map((p, i) => renderPart(p, `part-${i + 1}`, `Part ${pad(i + 1)}`)).join("");
+  const extras = PRE_JADE.extras.map((p) => renderPart(p, p.id, "Optional", true)).join("");
 
   return `
     <section class="hero day-hero h-pre">
@@ -466,7 +561,7 @@ function preJadeView() {
 
     <nav class="chips" aria-label="Parts">${chips}</nav>
 
-    <div class="parts">${parts}</div>
+    <div class="parts">${parts}${extras}</div>
 
     <section class="card end">
       <h2>All set?</h2>
@@ -520,6 +615,7 @@ document.addEventListener("change", (e) => {
 document.addEventListener("click", async (e) => {
   const chip = e.target.closest("[data-jump]");
   if (chip) {
+    e.preventDefault();
     const target = document.getElementById(chip.dataset.jump);
     if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     return;
