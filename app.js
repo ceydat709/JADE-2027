@@ -1,5 +1,5 @@
 /* JADE 2027 · 7-Day Startup Sprint
- * All content lives in DAYS, A_DAY, AI_RULES and PRE_JADE below. Edit text there.
+ * All content lives in DAYS and PRE_JADE below. Edit text there.
  * Checklist progress is saved in this browser (localStorage).
  * Changing a checklist item's id clears that item for anyone who ticked it.
  */
@@ -128,22 +128,6 @@ const DAYS = [
       { id: "d7-next", text: "Team decided what's next for our app" },
     ],
   },
-];
-
-const A_DAY = [
-  ["9:30", "Standup"],
-  ["9:45", "Lesson"],
-  ["10:30", "Workshop"],
-  ["12:00", "Lunch"],
-  ["12:45", "Build"],
-  ["2:45", "Share-out"],
-  ["3:15", "Exit ticket"],
-];
-
-const AI_RULES = [
-  "Ask AI to explain, not just fix.",
-  "One small step at a time.",
-  "Explain every line you ship.",
 ];
 
 const CONTACT_EMAIL = "ct3131@columbia.edu";
@@ -372,16 +356,7 @@ function overviewView() {
     <section class="hero">
       <div class="hero-text">
         <p class="mono kicker">JADE 2027 · 7-day sprint</p>
-        <h1>Build a startup in 7 days</h1>
-        <p class="sub">Pick a problem. Build one feature. Ship it. Pitch it.</p>
-        <div class="actions">
-          <a class="pill solid" href="#day-1">Start Day 1</a>
-          <a class="pill" href="#week">See the week</a>
-        </div>
-        <label class="team">
-          <span class="mono">Team</span>
-          <input id="team-name" type="text" placeholder="your team name" maxlength="40" autocomplete="off" value="${esc(state.team || "")}">
-        </label>
+        <h1>Build a product in 7 days</h1>
       </div>
       <div class="collage" aria-label="Days">${blocks}</div>
     </section>
@@ -399,16 +374,6 @@ function overviewView() {
 
     <section class="card list">${rows}</section>
 
-    <div class="split">
-      <section class="card">
-        <p class="mono kicker">A typical day</p>
-        <ol class="timeline">${A_DAY.map(([t, w]) => `<li><span class="mono">${t}</span>${esc(w)}</li>`).join("")}</ol>
-      </section>
-      <section class="card">
-        <p class="mono kicker">AI rules</p>
-        <ul class="rules">${AI_RULES.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
-      </section>
-    </div>
   `;
 }
 
@@ -506,7 +471,6 @@ function preJadeView() {
     <section class="card end">
       <h2>All set?</h2>
       ${contact()}
-      <div class="actions"><a class="pill solid" href="#day-1">Go to Day 1 →</a></div>
     </section>
   `;
 }
@@ -550,20 +514,6 @@ document.addEventListener("change", (e) => {
     renderNav(route);
   }
   renderProgress();
-});
-
-document.addEventListener("input", (e) => {
-  if (e.target.id !== "team-name") return;
-  state.team = e.target.value;
-  save();
-});
-
-// "See the week" scrolls instead of changing the route
-document.addEventListener("click", (e) => {
-  const a = e.target.closest('a[href="#week"]');
-  if (!a) return;
-  e.preventDefault();
-  $("#week").scrollIntoView({ behavior: "smooth" });
 });
 
 // Part chips scroll to their part; Copy buttons copy their code block

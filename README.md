@@ -14,8 +14,6 @@ A student guide for the 7-day startup MVP sprint. Students see each day's goal a
 All content lives at the top of `app.js`:
 
 - `DAYS`: each day's title, goal, "done when" line, tips and checklist
-- `A_DAY`: the daily schedule
-- `AI_RULES`: the AI rules on the overview
 - `PRE_JADE` and `CONTACT_EMAIL`: the Pre-JADE setup guide and the email shown on it
 
 After editing `styles.css` or `app.js`, bump the `?v=` number in `index.html` so browsers load the new files.
