@@ -70,6 +70,7 @@ a { color: inherit; }
 
 /* ---------- Type ---------- */
 main { padding: 1.5rem 0 3rem; outline: none; }
+main:focus, main:focus-visible { outline: none; }
 h1 {
   margin: 0 0 1rem; font-size: clamp(2.6rem, 6.4vw, 4.4rem); line-height: 1;
   font-weight: 600; letter-spacing: -.045em;
@@ -370,6 +371,24 @@ code { font-family: var(--mono); font-size: .88em; background: #eef2ee; border-r
   .res-loop li { font-size: .78rem; padding: .45rem 0; }
   .res-loop li:not(:last-child)::after { right: -11px; }
 }
+
+/* ---------- What to bring ---------- */
+.bring { margin-top: 2.5rem; }
+.bring > h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.035em; margin-bottom: .75rem; }
+.bring-list { margin: 0; padding-left: 1.4rem; font-size: 1.1rem; }
+.bring-list li { padding: .2rem 0; }
+.bring-list li::marker { color: var(--mint-dark); }
+
+/* ---------- Locked days ---------- */
+.step.locked { color: #b9b5ad; border-style: dashed; background: transparent; cursor: default; }
+.step.locked:hover { border-color: var(--line); color: #b9b5ad; }
+.block.locked { cursor: default; filter: saturate(.35); opacity: .55; box-shadow: none; }
+.block.locked:hover { transform: none; }
+.row.locked { cursor: default; }
+.row.locked:hover { background: transparent; }
+.row.locked .row-title { color: var(--faint); }
+.row-soon { font-size: .75rem; color: var(--faint); text-align: right; white-space: nowrap; }
+.overall[hidden] { display: none; }
 
 /* ---------- Footer ---------- */
 .foot {

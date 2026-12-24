@@ -4,6 +4,10 @@
  * Changing a checklist item's id clears that item for anyone who ticked it.
  */
 
+/* How many days students can open. 0 = all days locked (only Overview and
+ * Pre-JADE). Set to 1 on Day 1, 2 on Day 2, ... 7 to open everything. */
+const UNLOCKED_DAYS = 0;
+
 const DAYS = [
   {
     n: 1,
@@ -236,12 +240,15 @@ description: Use when a student asks how a feature works or what some code does.
   },
 ];
 
+/* "What to bring to JADE Day 1" list on the overview */
+const BRING = ["Laptop", "Charger", "Pen and paper", "Yourself!"];
+
 const CONTACT_EMAIL = "ct3131@columbia.edu";
 
 /* Pre-JADE setup guide. Each step is text (use **bold** and `code`),
  * optionally followed by a code block to copy. */
 const PRE_JADE = {
-  goal: "Before Day 1, every student has a GitHub account, the two apps installed and their own page live on the internet.",
+  goal: "Before Day 1, all students should have a GitHub account, the two apps installed and their own live page.",
   parts: [
     {
       title: "Make a GitHub account",
@@ -250,8 +257,7 @@ const PRE_JADE = {
       steps: [
         "Go to [github.com](https://github.com) and click **Sign up** in the top right.",
         "Enter your email, make a password, and pick a username. Your username shows up in your website's link, so keep it simple (like `maya-codes`, not `xXmayaXx2011`).",
-        "If it asks about plans or personalization, choose **Free** and skip the rest.",
-        "You're in!",
+        "If it asks about plans or personalization, choose **Free** and skip the rest."
       ],
     },
     {
@@ -442,7 +448,8 @@ const save = () => store.write(state);
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pad = (n) => String(n).padStart(2, "0");
-const allItems = DAYS.flatMap((d) => d.checklist);
+const isOpen = (d) => d.n <= UNLOCKED_DAYS;
+const allItems = DAYS.filter(isOpen).flatMap((d) => d.checklist);
 const dayDone = (d) => d.checklist.filter((i) => state.checks[i.id]).length;
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 
@@ -450,7 +457,8 @@ function currentRoute() {
   if (location.hash === "#pre-jade") return { kind: "pre" };
   const m = location.hash.match(/^#day-(\d)$/);
   const n = m ? Number(m[1]) : 0;
-  return n >= 1 && n <= DAYS.length ? { kind: "day", n } : { kind: "overview" };
+  if (n < 1 || n > DAYS.length) return { kind: "overview" };
+  return isOpen(DAYS[n - 1]) ? { kind: "day", n } : { kind: "locked", n };
 }
 
 /* ---------- Nav + progress ---------- */
@@ -458,6 +466,7 @@ function renderNav(route) {
   const days = DAYS.map((d) => {
     const cls = ["step"];
     if (dayDone(d) === d.checklist.length) cls.push("done");
+    if (!isOpen(d)) return `<span class="step locked" title="Day ${d.n} opens soon" aria-label="Day ${d.n}, opens soon">${d.n}</span>`;
     const current = route.kind === "day" && route.n === d.n;
     return `<a class="${cls.join(" ")}" href="#day-${d.n}" aria-label="Day ${d.n}: ${esc(d.title)}"${current ? ' aria-current="page"' : ""}>${d.n}</a>`;
   }).join("");
@@ -468,6 +477,7 @@ function renderNav(route) {
 }
 
 function renderProgress() {
+  $("#overall").hidden = allItems.length === 0;
   const done = allItems.filter((i) => state.checks[i.id]).length;
   const p = pct(done, allItems.length);
   $("#overall-count").textContent = `${done}/${allItems.length}`;
@@ -477,13 +487,21 @@ function renderProgress() {
 
 /* ---------- Views ---------- */
 function overviewView() {
-  const blocks = DAYS.map((d) =>
-    `<a class="block b${d.n}${dayDone(d) === d.checklist.length ? " done" : ""}" href="#day-${d.n}" aria-label="Day ${d.n}">${pad(d.n)}</a>`
+  const blocks = DAYS.map((d) => isOpen(d)
+    ? `<a class="block b${d.n}${dayDone(d) === d.checklist.length ? " done" : ""}" href="#day-${d.n}" aria-label="Day ${d.n}">${pad(d.n)}</a>`
+    : `<div class="block b${d.n} locked" aria-label="Day ${d.n}, opens soon">${pad(d.n)}</div>`
   ).join("");
 
   const rows = DAYS.map((d) => {
     const done = dayDone(d);
     const total = d.checklist.length;
+    if (!isOpen(d)) return `<div class="row locked">
+      <span class="mono row-num">${pad(d.n)}</span>
+      <span class="row-title">${esc(d.title)}</span>
+      <span></span>
+      <span class="mono row-soon">Opens soon</span>
+      <span></span>
+    </div>`;
     return `<a class="row" href="#day-${d.n}">
       <span class="mono row-num">${pad(d.n)}</span>
       <span class="row-title">${esc(d.title)}</span>
@@ -508,6 +526,11 @@ function overviewView() {
       <span class="row-arrow" aria-hidden="true">→</span>
     </a>
 
+    <section class="bring" aria-labelledby="bring-title">
+      <h2 id="bring-title">What to bring to JADE Day 1</h2>
+      <ul class="bring-list">${BRING.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+    </section>
+
     <section class="center" id="week">
       <h2>From idea to Demo Day</h2>
     </section>
@@ -521,7 +544,7 @@ function dayView(d) {
   const done = dayDone(d);
   const total = d.checklist.length;
   const prev = d.n > 1 ? `<a class="pill" href="#day-${d.n - 1}">← Day ${d.n - 1}</a>` : `<a class="pill" href="#pre-jade">← Pre-JADE</a>`;
-  const next = d.n < DAYS.length ? `<a class="pill solid" href="#day-${d.n + 1}">Day ${d.n + 1} →</a>` : `<a class="pill solid" href="#overview">Overview →</a>`;
+  const next = d.n < DAYS.length && isOpen(DAYS[d.n]) ? `<a class="pill solid" href="#day-${d.n + 1}">Day ${d.n + 1} →</a>` : `<a class="pill solid" href="#overview">Overview →</a>`;
 
   return `
     <section class="hero day-hero h${d.n}">
@@ -673,10 +696,21 @@ function preJadeView() {
     <nav class="chips" aria-label="Parts">${chips}</nav>
 
     <div class="parts">${parts}${extras}</div>
+  `;
+}
 
-    <section class="card end">
-      <h2>All set?</h2>
-      ${contact()}
+function lockedView(n) {
+  return `
+    <section class="hero day-hero">
+      <div class="hero-text">
+        <p class="mono kicker">Day ${pad(n)} / ${pad(DAYS.length)}</p>
+        <h1>Opens soon</h1>
+        <p class="sub">Day ${n} unlocks when the program reaches it. For now, get set up with Pre-JADE.</p>
+        <div class="actions">
+          <a class="pill solid" href="#pre-jade">Go to Pre-JADE</a>
+          <a class="pill" href="#overview">Overview</a>
+        </div>
+      </div>
     </section>
   `;
 }
@@ -688,6 +722,9 @@ function render(focus) {
   const view = $("#view");
   if (route.kind === "day") {
     view.innerHTML = dayView(DAYS[route.n - 1]);
+    document.title = `Day ${route.n} · JADE 2027`;
+  } else if (route.kind === "locked") {
+    view.innerHTML = lockedView(route.n);
     document.title = `Day ${route.n} · JADE 2027`;
   } else if (route.kind === "pre") {
     view.innerHTML = preJadeView();
