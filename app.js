@@ -243,6 +243,81 @@ description: Use when a student asks how a feature works or what some code does.
 /* "What to bring to JADE Day 1" list on the overview */
 const BRING = ["Laptop", "Charger", "Pen and paper", "Yourself!"];
 
+/* "What to download" page. Each item: what it is, a link, and how to check it worked. */
+const DOWNLOADS = [
+  {
+    group: "Code editor",
+    items: [
+      {
+        id: "dl-vscode", name: "Visual Studio Code",
+        why: "The app you'll write and edit code in.",
+        link: ["Download VS Code", "https://code.visualstudio.com"],
+        check: "Open it once to make sure it starts.",
+      },
+    ],
+  },
+  {
+    group: "GitHub",
+    items: [
+      {
+        id: "dl-github", name: "GitHub account",
+        why: "Where your code lives online and where your site gets published.",
+        link: ["Sign up for GitHub", "https://github.com/signup"],
+        check: "You can sign in at github.com and know your username.",
+      },
+      {
+        id: "dl-desktop", name: "GitHub Desktop (optional)",
+        why: "Saves and uploads your code with buttons instead of typing commands. Skip it if you'd rather use the terminal.",
+        link: ["Download GitHub Desktop", "https://desktop.github.com"],
+        check: "Open it and sign in with your GitHub account.",
+      },
+      {
+        id: "dl-git", name: "Git (for terminal users)",
+        why: "Lets you save and upload your code by typing commands in the terminal. You need this if you skip GitHub Desktop.",
+        link: ["Download Git", "https://git-scm.com/downloads"],
+        check: "Run `git --version` in Terminal (Mac) or Git Bash (Windows). On a Mac, if Git isn't installed yet, it offers to install it.",
+      },
+    ],
+  },
+  {
+    group: "React",
+    items: [
+      {
+        id: "dl-node", name: "Node.js (LTS version)",
+        why: "Runs the tools that create and preview React apps. It comes with **npm**, which installs code packages.",
+        link: ["Download Node.js", "https://nodejs.org/en/download"],
+        check: "Run `node -v` and `npm -v` in Terminal. Each should print a version number.",
+        code: "npm create vite@latest my-app -- --template react",
+        codeNote: "You'll use this command to start a new React app.",
+      },
+    ],
+  },
+  {
+    group: "AI",
+    items: [
+      {
+        id: "dl-copilot", name: "GitHub Copilot in VS Code",
+        why: "Your AI coding partner, right inside your editor.",
+        link: ["How to set up Copilot", "https://code.visualstudio.com/docs/copilot/setup"],
+        check: "In VS Code, click **Sign in to use GitHub Copilot** in the Accounts menu and sign in with GitHub. Without a paid plan you get Copilot Free.",
+      },
+      {
+        id: "dl-claude", name: "Claude",
+        banner: "Download one or the other: Claude or Codex. You don't need both.",
+        why: "An AI assistant for brainstorming, planning, and writing and explaining code. Without a paid plan your use is limited, but it's still really helpful.",
+        link: ["Download Claude", "https://claude.ai/download"],
+        check: "Open the app and sign in.",
+      },
+      {
+        id: "dl-codex", name: "Codex",
+        why: "OpenAI's coding agent. It can read, write and run code in your project. You sign in with a ChatGPT account. Without a paid plan your use is limited, but it's still really helpful.",
+        link: ["Get Codex", "https://developers.openai.com/codex/quickstart"],
+        check: "Open Codex and sign in with your ChatGPT account.",
+      },
+    ],
+  },
+];
+
 const CONTACT_EMAIL = "ct3131@columbia.edu";
 
 /* Pre-JADE setup guide. Each step is text (use **bold** and `code`),
@@ -455,6 +530,7 @@ const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 
 function currentRoute() {
   if (location.hash === "#pre-jade") return { kind: "pre" };
+  if (location.hash === "#downloads") return { kind: "downloads" };
   const m = location.hash.match(/^#day-(\d)$/);
   const n = m ? Number(m[1]) : 0;
   if (n < 1 || n > DAYS.length) return { kind: "overview" };
@@ -473,6 +549,7 @@ function renderNav(route) {
   $("#nav-links").innerHTML =
     `<a class="nav-link" href="#overview"${route.kind === "overview" ? ' aria-current="page"' : ""}>Overview</a>` +
     `<a class="nav-link" href="#pre-jade"${route.kind === "pre" ? ' aria-current="page"' : ""}>Pre-JADE</a>` +
+    `<a class="nav-link" href="#downloads"${route.kind === "downloads" ? ' aria-current="page"' : ""}>What to download</a>` +
     `<span class="steps">${days}</span>`;
 }
 
@@ -699,6 +776,40 @@ function preJadeView() {
   `;
 }
 
+function downloadsView() {
+  const groups = DOWNLOADS.map((g) => `
+    <section class="dl-group">
+      <h2>${esc(g.group)}</h2>
+      ${g.note ? `<p class="dl-group-note">${fmt(g.note)}</p>` : ""}
+      <div class="dl-list">${g.items.map((it) => `${it.banner ? `
+        <p class="dl-banner"><span class="mono notice-tag">Pick one</span>${fmt(it.banner)}</p>` : ""}
+        <article class="card dl-item">
+          <div class="dl-main">
+            <h3>${esc(it.name)}</h3>
+            <p>${fmt(it.why)}</p>
+            <p class="dl-check"><span class="mono">Check</span>${fmt(it.check)}</p>
+            ${it.code ? `<div class="code has-copy"><button type="button" class="copy">Copy</button><pre><code>${esc(it.code)}</code></pre></div>${it.codeNote ? `<p class="dl-note">${fmt(it.codeNote)}</p>` : ""}` : ""}
+          </div>
+          <div class="dl-side">
+            <a class="pill solid" href="${esc(it.link[1])}" target="_blank" rel="noopener">${esc(it.link[0])} ↗</a>
+          </div>
+        </article>`).join("")}
+      </div>
+    </section>`).join("");
+
+  return `
+    <section class="hero day-hero h-pre">
+      <div class="hero-text">
+        <p class="mono kicker">Before Day 1</p>
+        <h1>What to download</h1>
+        <p class="sub">Install these before JADE starts. <a href="#pre-jade">Pre-JADE</a> walks you through GitHub and VS Code step by step.</p>
+        ${contact()}
+      </div>
+    </section>
+    ${groups}
+  `;
+}
+
 function lockedView(n) {
   return `
     <section class="hero day-hero">
@@ -726,6 +837,9 @@ function render(focus) {
   } else if (route.kind === "locked") {
     view.innerHTML = lockedView(route.n);
     document.title = `Day ${route.n} · JADE 2027`;
+  } else if (route.kind === "downloads") {
+    view.innerHTML = downloadsView();
+    document.title = "What to download · JADE 2027";
   } else if (route.kind === "pre") {
     view.innerHTML = preJadeView();
     document.title = "Pre-JADE · JADE 2027";
